@@ -44,14 +44,15 @@ import dev.kevin.kevcadran.resources.pause_home
 import dev.kevin.kevcadran.resources.stars
 import dev.kevin.kevcadran.resources.streak
 import dev.kevin.kevcadran.resources.win_chest_open
+import dev.kevin.kevcadran.resources.win_close
 import dev.kevin.kevcadran.resources.win_continue
-import dev.kevin.kevcadran.resources.win_praise_1
-import dev.kevin.kevcadran.resources.win_praise_2
-import dev.kevin.kevcadran.resources.win_praise_3
+import dev.kevin.kevcadran.resources.win_helped
+import dev.kevin.kevcadran.resources.win_more
+import dev.kevin.kevcadran.resources.win_perfect
 import dev.kevin.kevcadran.resources.win_unlock
 import dev.kevin.kevcadran.ui.components.AppButton
 import dev.kevin.kevcadran.ui.components.ButtonStyle
-import dev.kevin.kevcadran.ui.components.GareIcons
+import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.components.LocalAnimated
 import dev.kevin.kevcadran.ui.components.MAX_STARS
 import dev.kevin.kevcadran.ui.components.Mascot
@@ -62,16 +63,16 @@ import dev.kevin.kevcadran.ui.components.ProgressPill
 import dev.kevin.kevcadran.ui.text.label
 import dev.kevin.kevcadran.ui.text.stageName
 import dev.kevin.kevcadran.ui.text.victoryTitle
+import dev.kevin.kevcadran.ui.theme.CoffreColors
+import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
-import dev.kevin.kevcadran.ui.theme.GareColors
-import dev.kevin.kevcadran.ui.theme.GareTheme
 import dev.kevin.kevcadran.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Zémi,
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Bako,
  * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
  */
 @Composable
@@ -111,13 +112,13 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    GareTheme.type.display,
-                    GareColors.Ink,
+                    CoffreTheme.type.display,
+                    CoffreColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(CoffreColors.White, CoffreColors.Sun)),
                     outlineWidth = Dimens.titleOutline,
                 )
-                Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
+                Mascot(if (overlay.stars == MAX_STARS) Mood.PROUD else Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
                 Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
             }
@@ -167,9 +168,9 @@ private fun Stars(
                 }
             }
             Icon(
-                GareIcons.Star,
+                CoffreIcons.Star,
                 contentDescription = null,
-                tint = if (lit) GareColors.Sun else GareColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) CoffreColors.Sun else CoffreColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -186,14 +187,8 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 @Composable
 private fun Rewards(overlay: Overlay.Won) {
     Text(
-        stringResource(
-            when (overlay.stars) {
-                MAX_STARS -> Res.string.win_praise_3
-                2 -> Res.string.win_praise_2
-                else -> Res.string.win_praise_1
-            },
-        ),
-        style = GareTheme.type.bodyStrong,
+        performance(overlay),
+        style = CoffreTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
@@ -201,7 +196,7 @@ private fun Rewards(overlay: Overlay.Won) {
         overlay.chest >= 0 ->
             Text(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = GareTheme.type.body,
+                style = CoffreTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
@@ -209,7 +204,7 @@ private fun Rewards(overlay: Overlay.Won) {
             ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = GareTheme.type.label,
+                style = CoffreTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -218,7 +213,7 @@ private fun Rewards(overlay: Overlay.Won) {
     overlay.unlocks?.let {
         Text(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = GareTheme.type.body,
+            style = CoffreTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -226,15 +221,25 @@ private fun Rewards(overlay: Overlay.Won) {
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = GareTheme.type.body,
+            style = CoffreTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
     }
 }
 
+/** La phrase nomme la performance : idéal atteint, à un coup près, ou combien rejouer pour mieux faire. */
+@Composable
+private fun performance(overlay: Overlay.Won): String =
+    when {
+        overlay.moves <= overlay.ideal && overlay.stars == MAX_STARS -> stringResource(Res.string.win_perfect, overlay.moves)
+        overlay.moves <= overlay.ideal -> stringResource(Res.string.win_helped, overlay.moves)
+        overlay.moves == overlay.ideal + 1 -> stringResource(Res.string.win_close, overlay.moves, overlay.ideal)
+        else -> stringResource(Res.string.win_more, overlay.moves, overlay.ideal)
+    }
+
 private const val STAGGER_MS = 300L
-private const val BUTTON_AT = 0.72f
+private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f

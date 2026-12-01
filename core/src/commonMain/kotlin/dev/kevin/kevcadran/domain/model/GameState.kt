@@ -1,79 +1,65 @@
 package dev.kevin.kevcadran.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
 enum class Status { PLAYING, WON, LOST }
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+/** Pourquoi la partie est perdue : le ressort du coffre est à bout. */
+enum class LossReason { OUT_OF_MOVES, }
+
+/** Le dernier disque tourné et de combien (en crans, 1..secteurs-1) : le retourner ne coûte pas de coup. */
+data class LastTurn(
+    val ring: Int,
+    val net: Int,
+)
 
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : la rotation de chaque disque (en crans, 0..secteurs-1), le nombre de coups
+ * joués et le dernier disque tourné.
  */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val rotations: List<Int>,
+    val moves: Int,
+    val last: LastTurn?,
     val status: Status,
     val loss: LossReason? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
-
-    val remaining: Int get() = level.queue.size - served
-
-    val freeSlots: Int get() = quay.count { it == null }
+    val movesLeft: Int get() = (level.maxMoves - moves).coerceAtLeast(0)
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
+/** Ce qui empêche de tourner un disque. */
+enum class Blocker {
+    /** Disque grippé : il ne bouge que par un lien. */
+    NO_HANDLE,
 
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
+    /** Plus de coup : seul le dernier disque tourné peut encore bouger. */
+    NO_MOVES_LEFT,
 }
 
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
+/** Un disque entraîné par un lien, et de combien (signé, comme le geste). */
+data class Driven(
+    val ring: Int,
+    val steps: Int,
+)
 
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
+/** Un coup joué : le disque tourné (crans signés, comme le geste), ceux qu'il entraîne, et ceux qui viennent de s'aligner. */
+data class Turn(
+    val ring: Int,
+    val steps: Int,
+    val driven: List<Driven>,
+    val aligned: List<Int>,
+)
 
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
     data class Moved(
         val state: GameState,
-        val events: List<MoveEvent>,
+        val turn: Turn,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
     data class Blocked(
-        val busId: Int,
+        val ring: Int,
         val by: Blocker,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Geste sans objet (partie finie, zéro cran, disque inconnu). */
     data object Ignored : MoveResult
 }

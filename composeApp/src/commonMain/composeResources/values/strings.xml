@@ -1,82 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Coffre\nà cadrans</string>
     <string name="back">Retour</string>
+    <string name="loading">Bako prépare le coffre…</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_daily_locked">Coffre du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Coffre du jour ouvert</string>
+    <string name="home_daily_pitch">Un coffre par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre-trésor dans %1$d niveau</item>
+        <item quantity="other">Coffre-trésor dans %1$d niveaux</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
+    <!-- Ateliers de la route -->
+    <string name="stage_0">L’échoppe du quartier</string>
+    <string name="stage_1">L’atelier de tissage</string>
+    <string name="stage_2">Le comptoir du port</string>
+    <string name="stage_3">La maison de la radio</string>
+    <string name="stage_4">La coopérative des pêcheurs</string>
+    <string name="stage_5">La salle des coffres</string>
 
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Symboles -->
+    <string name="sym_soleil">soleil</string>
+    <string name="sym_lune">lune</string>
+    <string name="sym_cauri">cauri</string>
+    <string name="sym_poisson">poisson</string>
+    <string name="sym_feuille">feuille</string>
+    <string name="sym_cle">clé</string>
+
+    <!-- Disques -->
+    <string name="ring_center">le disque du centre</string>
+    <string name="ring_middle">le disque n° %1$d</string>
+    <string name="ring_outer">le grand disque</string>
+    <string name="ring_label">%1$s, %2$s sous le rayon</string>
+    <string name="ring_aligned">aligné</string>
+    <string name="ring_free">à tourner</string>
+    <string name="ring_stuck">grippé, sans poignée</string>
+    <string name="ring_advised">conseillé</string>
+    <string name="ring_turn">Tourner d’un cran</string>
+    <plurals name="notches_right">
+        <item quantity="one">%1$d cran vers la droite</item>
+        <item quantity="other">%1$d crans vers la droite</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">%1$d cran vers la gauche</item>
+        <item quantity="other">%1$d crans vers la gauche</item>
+    </plurals>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
+    <string name="game_daily">Coffre du jour</string>
     <string name="game_hard">Niveau corsé</string>
     <string name="game_beyond">Au-delà de la route</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
-    </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
+    <string name="game_ideal">3 étoiles en %1$d</string>
+    <string name="game_moves">%1$d coups joués sur %2$d permis, idéal %3$d</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
     <string name="tool_restart">Rejouer</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_turn">Fais tourner le disque du doigt : amène le soleil sous le rayon doré.</string>
+    <string name="lesson_notches">Un geste peut tourner de plusieurs crans, dans les deux sens.</string>
+    <string name="lesson_link">Le lien entraîne l’autre disque : regarde l’aperçu avant de lâcher.</string>
+    <string name="lesson_undo">Un faux pas ? Annuler est gratuit et ne compte pas.</string>
+    <string name="hint_aligns">Tourne %1$s de %2$s : son symbole rejoint le rayon.</string>
+    <string name="hint_several">Tourne %1$s de %2$s : il aligne aussi ce qu’il entraîne.</string>
+    <string name="hint_sets_up">Commence par %1$s, %2$s : il entraîne d’autres disques, règle-le d’abord.</string>
+    <string name="hint_free">Retouche %1$s, %2$s : le même disque reste le même coup.</string>
+    <string name="hint_none">Rien à conseiller ici.</string>
+    <string name="dead_end">Le ressort n’a plus assez de tours pour ouvrir. Annule un coup !</string>
+    <string name="blocked_stuck">Ce disque est grippé : seul un lien peut le faire tourner.</string>
+    <string name="blocked_moves">Plus de coup : seul le dernier disque tourné peut encore bouger.</string>
+    <string name="moves_last">Plus qu’un coup avant que le ressort lâche !</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_reverse">les liens croisés, qui tournent à l’envers</string>
+    <string name="feature_stuck">les disques grippés, sans poignée</string>
+    <string name="feature_two_rays">deux rayons à aligner à la fois</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
@@ -86,26 +96,25 @@
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
+    <string name="win_title_0">Coffre ouvert !</string>
+    <string name="win_title_1">Clic, clac !</string>
+    <string name="win_title_2">Combinaison trouvée !</string>
+    <string name="win_title_3">Ça tourne rond !</string>
+    <string name="win_title_4">Main de serrurier !</string>
+    <string name="win_title_5">Tout s’aligne !</string>
+    <string name="win_title_6">Le compte est bon !</string>
+    <string name="win_title_7">Chapeau, Bako !</string>
+    <string name="win_perfect">En %1$d coups : le nombre idéal !</string>
+    <string name="win_close">En %1$d coups, à un coup de l’idéal (%2$d).</string>
+    <string name="win_more">En %1$d coups. L’idéal est %2$d : rejoue pour les trois étoiles.</string>
+    <string name="win_helped">Ouvert en %1$d coups, avec un coup de pouce.</string>
+    <string name="win_chest_open">Coffre-trésor ouvert ! Le sceau « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
+    <string name="lost_title">Le ressort est à bout !</string>
+    <string name="lost_text">Ce coffre s’ouvre en %1$d coups au plus. Cherche le disque qui en entraîne d’autres.</string>
     <string name="lost_undo">Annuler le dernier coup</string>
     <string name="lost_restart">Recommencer</string>
 
@@ -115,27 +124,27 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
-    <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
+    <string name="how_1">Fais glisser ton doigt sur un disque pour le tourner, cran par cran. Un simple toucher l’avance d’un cran.</string>
+    <string name="how_2">Le coffre s’ouvre quand, sous chaque rayon doré, tous les disques montrent son symbole.</string>
+    <string name="how_3">Un lien entraîne un autre disque, à l’envers s’il est croisé : l’aperçu le montre avant que tu lâches. Tourner deux fois de suite le même disque ne compte qu’un coup.</string>
+    <string name="how_4">Le ressort permet un nombre de coups limité. Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
+    <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
+    <!-- Carnet -->
+    <string name="album_title">Carnet du serrurier</string>
     <string name="album_progress">%1$d / %2$d niveaux</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
-    <string name="album_stamp_done">Tampon obtenu</string>
-    <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_stamp_done">Sceau obtenu</string>
+    <string name="album_stamp_todo">Sceau à gagner</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d coffre ouvert au-delà de la route.</item>
+        <item quantity="other">Et %1$d coffres ouverts au-delà de la route.</item>
     </plurals>
 </resources>

@@ -1,56 +1,41 @@
 package dev.kevin.kevcadran.domain.session
 
-import dev.kevin.kevcadran.domain.model.Blocker
-import dev.kevin.kevcadran.domain.model.Dest
 import dev.kevin.kevcadran.domain.model.GameState
 import dev.kevin.kevcadran.domain.model.Level
 import dev.kevin.kevcadran.domain.model.MoveResult
 import dev.kevin.kevcadran.domain.model.Status
 import dev.kevin.kevcadran.domain.rules.Rules
 import dev.kevin.kevcadran.domain.solver.Solver
-import dev.kevin.kevcadran.domain.solver.Verdict
 
-/** Pourquoi l'indice propose ce minibus. */
-enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
-
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
-
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
-}
-
-/** Un indice qui s'explique. */
-sealed interface Hint {
-    data class Play(
-        val busId: Int,
-        val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
-    ) : Hint
-
-    /** La partie n'est plus gagnable : il faut revenir en arrière. */
-    data object Undo : Hint
-
-    /** Recherche trop longue : pas d'indice sûr. */
-    data object None : Hint
-}
-
-/** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
+/** Partie en cours, telle qu'on la sauvegarde : les coups gardés (disque et crans) et l'aide utilisée. */
 data class SavedRun(
     val moves: List<Int> = emptyList(),
     val undos: Int = 0,
     val hints: Int = 0,
-)
+) {
+    companion object {
+        /** Base du codage d'un coup : `disque * STEP_BASE + crans`. */
+        const val STEP_BASE = 16
+
+        fun encode(
+            ring: Int,
+            steps: Int,
+        ): Int = ring * STEP_BASE + steps
+
+        fun ring(code: Int): Int = code / STEP_BASE
+
+        fun steps(code: Int): Int = code % STEP_BASE
+    }
+}
 
 /**
- * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après
- * un échec), indices et décompte de l'aide utilisée pour les étoiles.
+ * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après un
+ * échec), indices et étoiles. Tourner deux fois de suite le même disque ne forme qu'un coup : l'annuler
+ * remet ce disque comme avant le premier geste.
  */
 class GameSession(
     val level: Level,
+    val solver: Solver = Solver(level),
     saved: SavedRun = SavedRun(),
 ) {
     private val history = ArrayList<GameState>()
@@ -65,24 +50,35 @@ class GameSession(
     var hints: Int = saved.hints
         private set
 
-    val moves: List<Int> get() = played.toList()
-
     val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
 
     init {
         // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
-        for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+        for (code in saved.moves) {
+            if (turn(SavedRun.ring(code), SavedRun.steps(code)) !is MoveResult.Moved) break
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
-        if (result is MoveResult.Moved) {
-            history += state
-            played += busId
-            state = result.state
+    fun turn(
+        ring: Int,
+        steps: Int,
+    ): MoveResult {
+        val before = state
+        val result = Rules.turn(before, ring, steps)
+        if (result !is MoveResult.Moved) return result
+        val after = result.state
+        when {
+            after.moves > before.moves -> {
+                history += before
+                played += SavedRun.encode(ring, Rules.norm(steps, level.sectors))
+            }
+            after.moves == before.moves -> after.last?.let { played[played.lastIndex] = SavedRun.encode(it.ring, it.net) }
+            else -> {
+                history.removeAt(history.lastIndex)
+                played.removeAt(played.lastIndex)
+            }
         }
+        state = after
         return result
     }
 
@@ -102,64 +98,31 @@ class GameSession(
         hints = 0
     }
 
-    fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
+    fun snapshot(): SavedRun = SavedRun(played.toList(), undos, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
-        }
-
-    /** Compte un indice demandé (il coûte une étoile). */
+    /** Compte un indice demandé (il retire la troisième étoile). */
     fun useHint() {
         hints++
     }
 
-    /** Demande un indice sur la position actuelle. */
-    fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
-        useHint()
-        return hintFor(state, budget)
-    }
+    /** Étoiles d'une victoire : 3 au nombre de coups idéal sans indice, 2 à un coup près (ou avec indice), 1 sinon. */
+    fun stars(): Int = Stars.of(state.moves, level.ideal, hints)
+}
 
-    /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
-    fun stars(): Int =
-        when {
-            hints == 0 && undos == 0 -> 3
-            hints == 0 -> 2
-            else -> 1
-        }
+object Stars {
+    const val MAX = 3
 
-    companion object {
-        /** Indice pour la position [state] : calcul pur, utilisable hors du fil principal. */
-        fun hintFor(
-            state: GameState,
-            budget: Int = Solver.DEFAULT_BUDGET,
-        ): Hint {
-            val solution = Solver.solve(state, budget)
-            return when (solution.verdict) {
-                Verdict.DEAD -> Hint.Undo
-                Verdict.UNKNOWN -> Hint.None
-                Verdict.WINNABLE -> solution.moves.firstOrNull()?.let { explain(state, it) } ?: Hint.None
+    fun of(
+        moves: Int,
+        ideal: Int,
+        hints: Int,
+    ): Int {
+        val base =
+            when {
+                moves <= ideal -> MAX
+                moves <= ideal + 1 -> 2
+                else -> 1
             }
-        }
-
-        private fun explain(
-            state: GameState,
-            busId: Int,
-        ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
-        }
+        return if (hints > 0) minOf(base, 2) else base
     }
 }

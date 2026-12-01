@@ -29,7 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.kevin.kevcadran.domain.campaign.Campaign
-import dev.kevin.kevcadran.domain.model.Dest
+import dev.kevin.kevcadran.domain.model.Sym
 import dev.kevin.kevcadran.presentation.album.AlbumUiState
 import dev.kevin.kevcadran.presentation.album.AlbumViewModel
 import dev.kevin.kevcadran.presentation.album.StageCard
@@ -43,14 +43,14 @@ import dev.kevin.kevcadran.resources.album_stamp_todo
 import dev.kevin.kevcadran.resources.album_title
 import dev.kevin.kevcadran.resources.back
 import dev.kevin.kevcadran.resources.stars
-import dev.kevin.kevcadran.ui.components.GareIcons
+import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.components.MenuScaffold
 import dev.kevin.kevcadran.ui.components.ProgressPill
-import dev.kevin.kevcadran.ui.game.drawPictogram
+import dev.kevin.kevcadran.ui.game.drawGlyph
 import dev.kevin.kevcadran.ui.text.stageName
+import dev.kevin.kevcadran.ui.theme.CoffreColors
+import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
-import dev.kevin.kevcadran.ui.theme.GareColors
-import dev.kevin.kevcadran.ui.theme.GareTheme
 import dev.kevin.kevcadran.ui.theme.Spacing
 import dev.kevin.kevcadran.ui.theme.colors
 import org.jetbrains.compose.resources.pluralStringResource
@@ -63,7 +63,7 @@ fun AlbumScreen(viewModel: AlbumViewModel = koinViewModel()) {
     AlbumScreenContent(state, viewModel::onBack)
 }
 
-/** Le carnet de route : une page par gare, tamponnée quand ses dix niveaux sont gagnés. */
+/** Le carnet de route : une page par atelier, scellée quand ses dix niveaux sont gagnés. */
 @Composable
 fun AlbumScreenContent(
     state: AlbumUiState,
@@ -77,11 +77,11 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = GareTheme.type.bodyStrong,
+                style = CoffreTheme.type.bodyStrong,
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = GareTheme.type.body)
+                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = CoffreTheme.type.body)
             }
         }
     }
@@ -95,46 +95,46 @@ private fun Stage(card: StageCard) {
         Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (reached) GareColors.Paper else GareColors.SandDeep)
-            .border(Dimens.border, if (card.current) GareColors.Action else GareColors.SandLine, shape)
+            .background(if (reached) CoffreColors.Paper else CoffreColors.SandDeep)
+            .border(Dimens.border, if (card.current) CoffreColors.Action else CoffreColors.SandLine, shape)
             .padding(Spacing.m)
-            .testTag("gare-${card.index}"),
+            .testTag("atelier-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Stamp(card)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(stringResource(stageName(card.index)), style = GareTheme.type.heading)
+            Text(stringResource(stageName(card.index)), style = CoffreTheme.type.heading)
             if (reached) {
                 ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
-                    style = GareTheme.type.label,
+                    style = CoffreTheme.type.label,
                 )
             } else {
-                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = GareTheme.type.label)
+                Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = CoffreTheme.type.label)
             }
         }
     }
 }
 
-/** Le tampon de la gare : à l'encre de sa couleur une fois gagné, en creux sinon. */
+/** Le sceau de l'atelier : à l'encre de son symbole une fois gagné, cadenas sinon. */
 @Composable
 private fun Stamp(card: StageCard) {
-    val dest = Dest.entries[card.index % Dest.entries.size]
+    val sym = Sym.entries[card.index % Sym.entries.size]
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
     Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
         if (card.stamped) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
                 val c = Offset(size.width / 2, size.height / 2)
-                drawCircle(dest.colors.dark, r * OUTER, c, style = Stroke(r * RING))
-                drawCircle(dest.colors.dark, r * INNER, c, style = Stroke(r * THIN))
-                drawPictogram(dest, c, r, dest.colors.dark)
+                drawCircle(sym.colors.dark, r * OUTER, c, style = Stroke(r * RING))
+                drawCircle(sym.colors.dark, r * INNER, c, style = Stroke(r * THIN))
+                drawGlyph(sym, c, r, sym.colors.dark, CoffreColors.Paper)
             }
         } else {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(CoffreIcons.Lock, contentDescription = null, tint = CoffreColors.InkFaint, modifier = Modifier.size(Dimens.icon))
         }
     }
 }

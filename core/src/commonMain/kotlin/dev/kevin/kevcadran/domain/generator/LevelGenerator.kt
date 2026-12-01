@@ -1,225 +1,157 @@
 package dev.kevin.kevcadran.domain.generator
 
-import dev.kevin.kevcadran.domain.model.Bus
-import dev.kevin.kevcadran.domain.model.Cell
-import dev.kevin.kevcadran.domain.model.Dest
-import dev.kevin.kevcadran.domain.model.Dir
-import dev.kevin.kevcadran.domain.model.Docked
-import dev.kevin.kevcadran.domain.model.GameState
 import dev.kevin.kevcadran.domain.model.Level
-import dev.kevin.kevcadran.domain.model.MoveResult
-import dev.kevin.kevcadran.domain.model.Status
+import dev.kevin.kevcadran.domain.model.Link
+import dev.kevin.kevcadran.domain.model.Ray
+import dev.kevin.kevcadran.domain.model.Ring
+import dev.kevin.kevcadran.domain.model.Sym
 import dev.kevin.kevcadran.domain.rules.Rules
+import dev.kevin.kevcadran.domain.solver.Solver
 import dev.kevin.kit.random.Mulberry32
 
 /**
- * Paramètres d'un niveau généré.
- * [window] est le nombre de minibus que la solution de référence garde à quai en même temps :
- * plus il approche [slots], moins le joueur a de marge.
+ * Paramètres d'un coffre généré : nombre de disques, de secteurs, de symboles différents, de rayons
+ * (1 en haut, ou 2 opposés), de liens (dont une part de liens croisés), de disques grippés, le nombre
+ * de coups idéal visé et la marge de coups laissée par le ressort.
  */
 data class GenParams(
-    val width: Int,
-    val height: Int,
-    val buses: Int,
-    val dests: Int,
-    val slots: Int,
-    val window: Int,
-    val longRatio: Double = 0.0,
-    val stalls: Int = 0,
-    val mystery: Boolean = false,
-    val minLayers: Int = 1,
-    /** Positions comparées pour chaque minibus : plus il y en a, plus la cour est emmêlée. */
-    val jam: Int = 3,
+    val rings: Int,
+    val sectors: Int,
+    val symbols: Int,
+    val rays: Int,
+    val links: Int,
+    val reverse: Double = 0.0,
+    val stuck: Int = 0,
+    val ideal: Int,
+    val slack: Int,
 )
 
 /**
- * Générateur de niveaux reproductible (même graine, même niveau) et gagnable par construction :
- * la cour est d'abord vidable, puis la file des voyageurs est écrite en jouant une vraie solution.
+ * Générateur reproductible (même graine, même coffre) et vérifié par construction : la combinaison est
+ * posée d'abord (chaque disque ne s'aligne que d'une façon), puis le solveur en largeur choisit une
+ * position de départ exactement au nombre de coups idéal visé.
  */
 object LevelGenerator {
-    private const val YARD_TRIES = 120
-    private const val PLACE_TRIES = 60
+    private const val TRIES = 80
+    private const val RING_TRIES = 60
 
     fun generate(
         params: GenParams,
         seed: Long,
     ): Level {
-        require(params.window in 1..params.slots) { "Fenêtre hors du quai" }
-        require(params.dests in 1..Dest.entries.size) { "Nombre de destinations invalide" }
+        require(params.rings in 1..Level.MAX_RINGS) { "Nombre de disques invalide" }
+        require(params.sectors in Level.MIN_SECTORS..Level.MAX_SECTORS) { "Nombre de secteurs invalide" }
+        require(params.symbols in 2..Sym.entries.size && params.rays in 1..2) { "Symboles ou rayons invalides" }
+        require(params.stuck < params.rings) { "Il faut au moins un disque à poignée" }
         val rng = Mulberry32(seed)
-        var best: Level? = null
-        var bestLayers = -1
-        repeat(YARD_TRIES) {
-            val yard = placeYard(params, rng) ?: return@repeat
-            val layers = layers(yard)
-            if (layers == 0) return@repeat
-            if (layers > bestLayers) {
-                val level = writeQueue(yard, params, rng)
-                if (level != null) {
-                    best = level
-                    bestLayers = layers
-                }
-            }
-            if (bestLayers >= params.minLayers) return best ?: error("inatteignable")
+        var fallback: Level? = null
+        repeat(TRIES) {
+            val frame = frame(params, rng) ?: return@repeat
+            val solver = Solver(frame)
+            val level = pickStart(frame, solver, params, rng) ?: return@repeat
+            if (level.ideal == params.ideal) return level
+            if (fallback == null || level.ideal > (fallback?.ideal ?: 0)) fallback = level
         }
-        return best ?: error("Aucune cour vidable pour $params (graine $seed)")
+        return fallback ?: error("Aucun coffre pour $params (graine $seed)")
     }
 
-    /** Pose les étals puis les minibus au hasard ; `null` si la cour est trop pleine. */
-    private fun placeYard(
+    /** Disques, rayons et liens, à la combinaison (toutes rotations à 0). */
+    private fun frame(
         params: GenParams,
         rng: Mulberry32,
     ): Level? {
-        val taken = HashSet<Cell>()
-        val stalls = HashSet<Cell>()
-        var guard = 0
-        while (stalls.size < params.stalls && guard++ < PLACE_TRIES) {
-            val c = Cell(rng.nextInt(params.width), rng.nextInt(params.height))
-            if (taken.add(c)) stalls += c
-        }
-        val buses = ArrayList<Bus>()
-        while (buses.size < params.buses) {
-            val bus = placeBus(buses.size, params, buses, taken, rng) ?: return null
-            buses += bus
-            taken += bus.cells()
-        }
-        return Level(params.width, params.height, buses, emptyList(), params.slots, stalls, params.mystery)
+        val s = params.sectors
+        val palette = shuffled(Sym.entries, rng).take(params.symbols)
+        val rays = List(params.rays) { i -> Ray(i * s / params.rays, palette[i]) }
+        val stuck = shuffled((0 until params.rings).toList(), rng).take(params.stuck).toSet()
+        val rings = List(params.rings) { i -> ring(params, palette, rays, rng)?.copy(handle = i !in stuck) ?: return null }
+        val links = links(params, stuck, rng) ?: return null
+        val level = Level(s, rings, rays, links, List(params.rings) { 0 }, 0, 0)
+        return level.takeIf { Rules.validate(it) == null }
     }
 
-    /**
-     * Pose un minibus qui a la voie libre à cet instant : il sortira avant tous ceux déjà posés, donc la cour
-     * reste vidable. Parmi [GenParams.jam] positions possibles, on garde celle qui barre le plus de voies.
-     */
-    private fun placeBus(
-        id: Int,
+    /** Un disque qui montre les symboles des rayons à la rotation 0, et seulement à celle-là. */
+    private fun ring(
         params: GenParams,
-        placed: List<Bus>,
-        taken: Set<Cell>,
+        palette: List<Sym>,
+        rays: List<Ray>,
         rng: Mulberry32,
-    ): Bus? {
-        var best: Bus? = null
-        var bestScore = -1
-        var found = 0
-        var tries = 0
-        while (found < params.jam && tries++ < PLACE_TRIES) {
-            val len = if (rng.next() < params.longRatio) 3 else 2
-            val dir = Dir.entries[rng.nextInt(Dir.entries.size)]
-            val maxX = params.width - if (dir.horizontal) len else 1
-            val maxY = params.height - if (dir.horizontal) 1 else len
-            if (maxX < 0 || maxY < 0) continue
-            val bus = Bus(id, rng.nextInt(maxX + 1), rng.nextInt(maxY + 1), len, dir, Dest.PLAGE)
-            val cells = bus.cells()
-            if (cells.any { it in taken } || path(bus, params).any { it in taken }) continue
-            found++
-            val score = placed.count { other -> path(other, params).any { it in cells } }
-            if (score > bestScore) {
-                best = bus
-                bestScore = score
-            }
+    ): Ring? {
+        val decoys = if (rays.size == 1) palette.drop(1) else palette
+        repeat(RING_TRIES) {
+            val ring = Ring(fill(params.sectors, decoys, rays, rng) ?: return@repeat)
+            val probe = Level(params.sectors, listOf(ring), rays, emptyList(), listOf(0), 0, 0)
+            if ((0 until params.sectors).count { Rules.isAligned(probe, 0, it) } == 1) return ring
         }
-        return best
+        return null
     }
 
-    /** Cases que le minibus traverse pour sortir de la cour. */
-    private fun path(
-        bus: Bus,
+    /** Symboles des secteurs : ceux des rayons à leur place, puis des leurres, jamais deux pareils côte à côte. */
+    private fun fill(
+        sectors: Int,
+        decoys: List<Sym>,
+        rays: List<Ray>,
+        rng: Mulberry32,
+    ): List<Sym>? {
+        val symbols = arrayOfNulls<Sym>(sectors)
+        rays.forEach { symbols[it.position] = it.symbol }
+        for (i in 0 until sectors) {
+            if (symbols[i] != null) continue
+            val near = setOf(symbols[(i + sectors - 1) % sectors], symbols[(i + 1) % sectors])
+            val choices = decoys.filter { it !in near }
+            if (choices.isEmpty()) return null
+            symbols[i] = choices[rng.nextInt(choices.size)]
+        }
+        return symbols.map { checkNotNull(it) }
+    }
+
+    /** Liens tirés au hasard ; chaque disque grippé est entraîné par au moins un disque à poignée. */
+    private fun links(
         params: GenParams,
-    ): List<Cell> {
-        val cells = ArrayList<Cell>()
-        var x = bus.front().x + bus.dir.dx
-        var y = bus.front().y + bus.dir.dy
-        while (x in 0 until params.width && y in 0 until params.height) {
-            cells += Cell(x, y)
-            x += bus.dir.dx
-            y += bus.dir.dy
+        stuck: Set<Int>,
+        rng: Mulberry32,
+    ): List<Link>? {
+        val handles = (0 until params.rings).filter { it !in stuck }
+        val links = ArrayList<Link>()
+
+        fun has(
+            a: Int,
+            b: Int,
+        ) = links.any { (it.from == a && it.to == b) || (it.from == b && it.to == a) }
+
+        // Le premier lien est croisé dès que l'atelier en a : la nouveauté se voit toujours.
+        fun reverse() = if (links.isEmpty()) params.reverse > 0 else rng.next() < params.reverse
+        for (ring in stuck) {
+            val from = handles[rng.nextInt(handles.size)]
+            links += Link(from, ring, reverse())
         }
-        return cells
-    }
-
-    /** Nombre de vagues de sorties nécessaires pour vider la cour ; 0 si elle ne se vide pas. */
-    fun layers(level: Level): Int {
-        var state = bare(level)
-        var count = 0
-        while (state.yard != 0L) {
-            val free = Rules.exitable(state)
-            if (free.isEmpty()) return 0
-            var yard = state.yard
-            free.forEach { yard = yard and (1L shl it).inv() }
-            state = state.copy(yard = yard)
-            count++
+        val pairs = shuffled(handles.flatMap { a -> (0 until params.rings).filter { it != a }.map { a to it } }, rng)
+        for ((a, b) in pairs) {
+            if (links.size >= params.links) break
+            if (!has(a, b)) links += Link(a, b, reverse())
         }
-        return count
+        return links.takeIf { it.size >= minOf(params.links, stuck.size) }
     }
 
-    private fun bare(level: Level): GameState {
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        return GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-    }
-
-    /**
-     * Attribue les destinations puis écrit la file en jouant : on sort les minibus dans un ordre valide,
-     * jamais plus de [GenParams.window] à quai, et chaque voyageur ajouté monte aussitôt.
-     */
-    private fun writeQueue(
-        yardLevel: Level,
+    /** Une position de départ au nombre de coups visé (ou le plus proche en dessous), où presque rien n'est aligné. */
+    private fun pickStart(
+        frame: Level,
+        solver: Solver,
         params: GenParams,
         rng: Mulberry32,
     ): Level? {
-        val dests = shuffled(Dest.entries, rng).take(params.dests)
-        val buses = yardLevel.buses.map { it.copy(dest = dests[if (it.id < dests.size) it.id else rng.nextInt(dests.size)]) }
-        val level = yardLevel.copy(buses = buses)
-        val order = exitOrder(level, rng)
-        val queue = ArrayList<Dest>()
-        val quay = MutableList<Docked?>(params.slots) { null }
-        var next = 0
-        while (next < order.size || quay.any { it != null }) {
-            val docked = quay.count { it != null }
-            val mayDock = next < order.size && docked < params.window
-            if (mayDock && (docked == 0 || rng.next() < DOCK_CHANCE)) {
-                quay[quay.indexOfFirst { it == null }] = Docked(order[next++], 0)
-            } else {
-                val present = quay.filterNotNull()
-                val pick = present[rng.nextInt(present.size)]
-                val dest = buses[pick.busId].dest
-                queue += dest
-                val slot = Rules.boardingSlot(level, quay, dest)
-                val d = quay[slot] ?: return null
-                quay[slot] = if (d.boarded + 1 == buses[d.busId].seats) null else d.copy(boarded = d.boarded + 1)
-            }
+        for (d in params.ideal downTo 1) {
+            val all = solver.positionsAt(d)
+            if (all.isEmpty()) continue
+            val calm = all.filter { start -> start.withIndex().count { (i, r) -> Rules.isAligned(frame, i, r) } <= 1 }
+            val pool = calm.ifEmpty { all }
+            val start = pool[rng.nextInt(pool.size)]
+            return frame.copy(start = start, ideal = d, maxMoves = d + params.slack)
         }
-        val done = level.copy(queue = queue)
-        return done.takeIf { Rules.validate(it) == null && replays(it, order) }
+        return null
     }
 
-    /** Ordre de sortie valide, tiré au hasard parmi les minibus libres à chaque pas. */
-    private fun exitOrder(
-        level: Level,
-        rng: Mulberry32,
-    ): List<Int> {
-        var state = bare(level)
-        val order = ArrayList<Int>()
-        while (state.yard != 0L) {
-            val free = Rules.exitable(state)
-            val id = free[rng.nextInt(free.size)]
-            order += id
-            state = state.copy(yard = state.yard and (1L shl id).inv())
-        }
-        return order
-    }
-
-    /** Vrai si la suite [order] gagne le niveau avec les vraies règles. */
-    fun replays(
-        level: Level,
-        order: List<Int>,
-    ): Boolean {
-        var state = Rules.initial(level)
-        for (id in order) {
-            state = (Rules.tap(state, id) as? MoveResult.Moved)?.state ?: return false
-        }
-        return state.status == Status.WON
-    }
-
-    private fun <T> shuffled(
+    fun <T> shuffled(
         items: List<T>,
         rng: Mulberry32,
     ): List<T> {
@@ -232,6 +164,4 @@ object LevelGenerator {
         }
         return list
     }
-
-    private const val DOCK_CHANCE = 0.45
 }

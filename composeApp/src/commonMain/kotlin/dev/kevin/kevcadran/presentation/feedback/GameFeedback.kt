@@ -7,10 +7,13 @@ import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val HOP_STEPS = 6
+    /** Une note par disque qui s'aligne, du centre vers le bord (gamme montante). */
+    const val ALIGN_STEPS = 5
     const val MUSIC = "musique"
-    const val EXIT = "sortie"
-    const val DEPART = "depart"
+    const val TURN = "tour"
+    const val NOTCH = "cran"
+    const val DRIVE = "entraine"
+    const val OPEN = "ouverture"
     const val BLOCKED = "bloque"
     const val UNDO = "annuler"
     const val HINT = "indice"
@@ -19,13 +22,13 @@ object Sounds {
     const val DEFEAT = "echec"
     const val CHEST = "coffre"
 
-    fun hop(step: Int) = "monte_$step"
+    fun align(step: Int) = "aligne_$step"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        (0 until HOP_STEPS).map(::hop) +
-            listOf(MUSIC, EXIT, DEPART, BLOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
+        (0 until ALIGN_STEPS).map(::align) +
+            listOf(MUSIC, TURN, NOTCH, DRIVE, OPEN, BLOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
             (0..2).map(::star)
 }
 
@@ -38,20 +41,30 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun exit() {
-        sounds.play(Sounds.EXIT, sfx)
+    override fun turn() {
+        sounds.play(Sounds.TURN, sfx)
         if (hapticsOn) haptics.click()
     }
 
-    /** Chaque voyageur qui s'assoit joue une note plus haute que le précédent. */
-    override fun hop(step: Int) {
-        sounds.play(Sounds.hop(step.coerceIn(0, Sounds.HOP_STEPS - 1)), sfx)
+    /** Chaque cran passé sous le doigt : un déclic léger, comme une molette de coffre. */
+    override fun notch() {
+        sounds.play(Sounds.NOTCH, sfx * NOTCH_VOLUME)
         if (hapticsOn) haptics.tick()
     }
 
-    override fun depart() {
-        sounds.play(Sounds.DEPART, sfx)
-        if (hapticsOn) haptics.thud(DEPART_THUD)
+    override fun drive() {
+        sounds.play(Sounds.DRIVE, sfx)
+    }
+
+    /** Chaque disque aligné joue sa note : le coffre monte la gamme jusqu'à s'ouvrir. */
+    override fun align(ring: Int) {
+        sounds.play(Sounds.align(ring.coerceIn(0, Sounds.ALIGN_STEPS - 1)), sfx)
+        if (hapticsOn) haptics.tick()
+    }
+
+    override fun open() {
+        sounds.play(Sounds.OPEN, sfx)
+        if (hapticsOn) haptics.thud(OPEN_THUD)
     }
 
     override fun blocked() {
@@ -103,7 +116,8 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val DEPART_THUD = 0.5f
+        const val OPEN_THUD = 0.5f
+        const val NOTCH_VOLUME = 0.6f
         const val BLOCKED_THUD = 0.8f
     }
 }

@@ -2,6 +2,7 @@ package dev.kevin.kevcadran.data.save
 
 import dev.kevin.kevcadran.domain.model.DailyProgress
 import dev.kevin.kevcadran.domain.model.GameSettings
+import dev.kevin.kevcadran.domain.model.Level
 import dev.kevin.kevcadran.domain.model.Progress
 import dev.kevin.kevcadran.domain.session.SavedRun
 import dev.kevin.kit.save.Lenient
@@ -25,6 +26,7 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private const val MAX_LEVEL = 100_000L
     private const val MAX_MOVES = 60
+    private const val MAX_CODE = Level.MAX_RINGS * SavedRun.STEP_BASE
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,7 +68,7 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
+        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { code -> code in 0 until MAX_CODE } }
         if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
         return SavedRun(
             moves = moves,

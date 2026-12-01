@@ -25,28 +25,33 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevcadran.domain.campaign.Lesson
 import dev.kevin.kevcadran.domain.model.Blocker
+import dev.kevin.kevcadran.domain.model.GameState
+import dev.kevin.kevcadran.domain.model.Status
 import dev.kevin.kevcadran.domain.session.Hint
 import dev.kevin.kevcadran.domain.session.HintReason
 import dev.kevin.kevcadran.game.GameUiState
 import dev.kevin.kevcadran.resources.Res
-import dev.kevin.kevcadran.resources.blocked_bus
-import dev.kevin.kevcadran.resources.blocked_stall
+import dev.kevin.kevcadran.resources.blocked_moves
+import dev.kevin.kevcadran.resources.blocked_stuck
 import dev.kevin.kevcadran.resources.dead_end
-import dev.kevin.kevcadran.resources.hint_board
-import dev.kevin.kevcadran.resources.hint_frees
+import dev.kevin.kevcadran.resources.hint_aligns
+import dev.kevin.kevcadran.resources.hint_free
 import dev.kevin.kevcadran.resources.hint_none
-import dev.kevin.kevcadran.resources.hint_prepare
-import dev.kevin.kevcadran.resources.lesson_blocked
-import dev.kevin.kevcadran.resources.lesson_queue
-import dev.kevin.kevcadran.resources.lesson_tap
+import dev.kevin.kevcadran.resources.hint_sets_up
+import dev.kevin.kevcadran.resources.hint_several
+import dev.kevin.kevcadran.resources.lesson_link
+import dev.kevin.kevcadran.resources.lesson_notches
+import dev.kevin.kevcadran.resources.lesson_turn
 import dev.kevin.kevcadran.resources.lesson_undo
-import dev.kevin.kevcadran.resources.quay_last
+import dev.kevin.kevcadran.resources.moves_last
 import dev.kevin.kevcadran.resources.upcoming
-import dev.kevin.kevcadran.ui.components.GareIcons
+import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.text.label
+import dev.kevin.kevcadran.ui.text.notches
+import dev.kevin.kevcadran.ui.text.ringName
+import dev.kevin.kevcadran.ui.theme.CoffreColors
+import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
-import dev.kevin.kevcadran.ui.theme.GareColors
-import dev.kevin.kevcadran.ui.theme.GareTheme
 import dev.kevin.kevcadran.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -55,9 +60,9 @@ private enum class Tone(
     val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(CoffreColors.Paper, CoffreColors.SandLine),
+    ADVICE(CoffreColors.Paper, CoffreColors.Sun),
+    WARNING(CoffreColors.Paper, CoffreColors.Danger),
 }
 
 private class Message(
@@ -73,9 +78,10 @@ private class Message(
 @Composable
 fun MessageStrip(
     state: GameUiState,
+    game: GameState?,
     modifier: Modifier = Modifier,
 ) {
-    val message = messageFor(state)
+    val message = game?.let { messageFor(state, it) }
     Box(
         modifier.fillMaxWidth().height(Dimens.messageStrip).padding(horizontal = Spacing.m, vertical = Spacing.xxs),
         contentAlignment = Alignment.Center,
@@ -93,16 +99,19 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = CoffreColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = CoffreTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
 }
 
 @Composable
-private fun messageFor(state: GameUiState): Message? {
+private fun messageFor(
+    state: GameUiState,
+    game: GameState,
+): Message? {
     val blocked = state.blocked
     val hint = state.hint
     val lesson = state.lesson
@@ -110,35 +119,42 @@ private fun messageFor(state: GameUiState): Message? {
     return when {
         blocked != null ->
             Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
+                stringResource(if (blocked.by == Blocker.NO_HANDLE) Res.string.blocked_stuck else Res.string.blocked_moves),
                 Tone.WARNING,
-                GareIcons.Lock,
+                CoffreIcons.Lock,
             )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
+        hint is Hint.Play -> Message(hintText(game, hint), Tone.ADVICE, CoffreIcons.Hint)
+        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, CoffreIcons.Undo)
+        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, CoffreIcons.Hint)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
+        game.status == Status.PLAYING && game.movesLeft == 1 -> Message(stringResource(Res.string.moves_last), Tone.WARNING, null)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, CoffreIcons.Lock)
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
+/** L'indice dit quel disque, de combien, et pourquoi : c'est ce qui apprend à jouer. */
 @Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
+private fun hintText(
+    game: GameState,
+    hint: Hint.Play,
+): String {
+    val ring = ringName(game.level, hint.ring)
+    val turn = notches(hint.steps)
+    return when (hint.reason) {
+        HintReason.ALIGNS -> stringResource(Res.string.hint_aligns, ring, turn)
+        HintReason.ALIGNS_SEVERAL -> stringResource(Res.string.hint_several, ring, turn)
+        HintReason.SETS_UP -> stringResource(Res.string.hint_sets_up, ring, turn)
+        HintReason.FREE_FIX -> stringResource(Res.string.hint_free, ring, turn)
     }
+}
 
 private val Lesson.text: StringResource
     get() =
         when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
+            Lesson.TURN -> Res.string.lesson_turn
+            Lesson.NOTCHES -> Res.string.lesson_notches
+            Lesson.LINK -> Res.string.lesson_link
             Lesson.UNDO -> Res.string.lesson_undo
         }

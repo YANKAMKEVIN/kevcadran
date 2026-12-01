@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.kevin.kevcadran.domain.campaign.Campaign
+import dev.kevin.kevcadran.domain.model.GameState
 import dev.kevin.kevcadran.domain.model.Status
 import dev.kevin.kevcadran.game.GameEvent
 import dev.kevin.kevcadran.game.GameMode
@@ -33,35 +34,39 @@ import dev.kevin.kevcadran.resources.Res
 import dev.kevin.kevcadran.resources.game_beyond
 import dev.kevin.kevcadran.resources.game_daily
 import dev.kevin.kevcadran.resources.game_hard
+import dev.kevin.kevcadran.resources.game_ideal
 import dev.kevin.kevcadran.resources.game_level
+import dev.kevin.kevcadran.resources.game_moves
 import dev.kevin.kevcadran.resources.game_pause
-import dev.kevin.kevcadran.resources.game_remaining
-import dev.kevin.kevcadran.resources.game_remaining_short
 import dev.kevin.kevcadran.resources.tool_hint
 import dev.kevin.kevcadran.resources.tool_restart
 import dev.kevin.kevcadran.resources.tool_undo
-import dev.kevin.kevcadran.ui.components.GareIcons
+import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.components.RoundIconButton
 import dev.kevin.kevcadran.ui.components.pulse
 import dev.kevin.kevcadran.ui.text.stageName
+import dev.kevin.kevcadran.ui.theme.CoffreColors
+import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
-import dev.kevin.kevcadran.ui.theme.GareColors
-import dev.kevin.kevcadran.ui.theme.GareTheme
 import dev.kevin.kevcadran.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/**
+ * Barre du haut : pause à gauche, niveau au centre, et à droite le ressort : coups joués sur coups
+ * permis, avec le nombre idéal qui donne les trois étoiles.
+ */
 @Composable
 fun GameTopBar(
     state: GameUiState,
+    game: GameState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
-    val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+    val level = game.level
+    val movesLabel = stringResource(Res.string.game_moves, game.moves, level.maxMoves, level.ideal)
+    val last = game.movesLeft <= 1 && game.status == Status.PLAYING
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            CoffreIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,7 +76,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = CoffreTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -82,13 +87,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = CoffreTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = CoffreTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -97,13 +102,14 @@ fun GameTopBar(
             Modifier
                 .align(Alignment.CenterEnd)
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(if (last) CoffreColors.Sun else CoffreColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                .clearAndSetSemantics { contentDescription = remainingLabel },
+                .testTag("coups")
+                .clearAndSetSemantics { contentDescription = movesLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            Text("${game.moves}/${level.maxMoves}", style = CoffreTheme.type.number)
+            Text(stringResource(Res.string.game_ideal, level.ideal), style = CoffreTheme.type.caption)
         }
     }
 }
@@ -112,29 +118,30 @@ fun GameTopBar(
 @Composable
 fun GameToolBar(
     state: GameUiState,
+    game: GameState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
+    val playing = game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
         Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
+            CoffreIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.deadEnd && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        Tool(CoffreIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+        Tool(CoffreIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (impasse : il faut annuler). */
+/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en or (impasse : il faut annuler). */
 @Composable
 private fun Tool(
     icon: ImageVector,
@@ -156,7 +163,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) CoffreColors.Sun else CoffreColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,7 +172,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = CoffreTheme.type.label.copy(color = if (enabled) CoffreColors.Ink else CoffreColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

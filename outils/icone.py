@@ -3,8 +3,9 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est Bako, le scarabée serrurier (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt), en laiton sur le bleu roi du jeu : pas de texte, lisible à 48 px.
+La variante de saison (fin d'année) lui met un bonnet et fait tomber la neige.
 """
 import json
 import pathlib
@@ -19,62 +20,72 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+INK = "#3B2314"
+INK_SOFT = "#66493A"
+PAPER = "#FFFCF6"
+BRASS = "#D9A441"
+BRASS_DEEP = "#9A6A18"
+GOLD = "#FFD45C"
+ACTION = "#2F5BD3"
+ACTION_LIGHT = "#5B82EB"
+RED = "#C63D2F"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
+def bako(saison: bool = False) -> str:
+    """Bako dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
+    legs = ""
+    for side in (-1, 1):
+        def x(v: float) -> float:
+            return 50 + side * v
+        legs += (
+            f'<path d="M{x(16)} 52L{x(30)} 48L{x(36)} 56M{x(20)} 64L{x(34)} 66L{x(38)} 74M{x(18)} 76L{x(30)} 84" '
+            f'stroke="{INK}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
         )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
+    rivets = "".join(
+        f'<circle cx="{cx}" cy="{cy}" r="2.8" fill="{BRASS_DEEP}"/><circle cx="{cx - 0.6}" cy="{cy - 0.6}" r="1.2" fill="{GOLD}"/>'
+        for cx, cy in ((39, 60), (61, 60), (41, 75), (59, 75))
     )
-    garland = ""
+    antennae = "" if saison else "".join(
+        f'<path d="M{50 + side * 5} 22Q{50 + side * 6} 8 {50 + side * 16} 6" stroke="{INK}" stroke-width="2.6" fill="none" '
+        f'stroke-linecap="round"/><circle cx="{50 + side * 16}" cy="6" r="3.4" fill="{BRASS}"/>'
+        for side in (-1, 1)
+    )
+    eyes = "".join(
+        f'<circle cx="{x}" cy="32" r="5.8" fill="{PAPER}"/><circle cx="{x}" cy="32.5" r="2.8" fill="{INK}"/>'
+        f'<circle cx="{x - 1}" cy="31.2" r="1" fill="#fff"/>'
+        for x in (43, 57)
+    )
+    hat = ""
     if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
+        hat = (
+            f'<path d="M35 25Q42 4 68 9Q61 15 64 25Z" fill="{RED}"/>'
+            f'<rect x="33" y="21" width="34" height="7" rx="3.5" fill="{PAPER}"/>'
+            f'<circle cx="68" cy="9" r="4.2" fill="{PAPER}"/>'
         )
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
+        '<ellipse cx="50" cy="92" rx="32" ry="4" fill="#120A30" opacity=".25"/>'
+        + legs
+        + f'<ellipse cx="50" cy="64" rx="25" ry="26" fill="{BRASS_DEEP}"/>'
+        f'<ellipse cx="50" cy="64" rx="22.5" ry="23.5" fill="{BRASS}"/>'
+        f'<ellipse cx="37.5" cy="49" rx="5.5" ry="3" fill="{GOLD}" opacity=".7"/>'
+        f'<path d="M50 44V87" stroke="{BRASS_DEEP}" stroke-width="2.2" stroke-linecap="round"/>'
+        + rivets
+        + antennae
+        + f'<circle cx="50" cy="34" r="17" fill="{INK}"/><ellipse cx="45" cy="23.5" rx="5" ry="2.5" fill="{INK_SOFT}"/>'
         + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        + f'<path d="M44 40Q50 46 56 40" stroke="{PAPER}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+        + hat
     )
+
+
+def neige() -> str:
+    """Flocons de la variante de saison, sur le fond."""
+    flakes = ((14, 18, 2.2), (84, 30, 1.8), (22, 62, 1.6), (86, 70, 2.4), (12, 86, 1.8), (76, 12, 1.5), (30, 8, 1.4))
+    return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" opacity=".85"/>' for x, y, r in flakes)
 
 
 def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+    """Fond bleu roi en dégradé, avec un halo plus clair derrière Bako."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
         f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
@@ -87,17 +98,17 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Bako centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{bako(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
-    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + pose(0.86, saison, 1.5))
+    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + (neige() if saison else "") + pose(0.86, saison, 1.5))
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
+    """Icône adaptative : Bako dans la zone sûre (66 % du canevas), fond fourni par le système."""
     return svg(pose(0.56, dy=0.8))
 
 
@@ -106,7 +117,7 @@ def arriere_plan() -> str:
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Bako seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
