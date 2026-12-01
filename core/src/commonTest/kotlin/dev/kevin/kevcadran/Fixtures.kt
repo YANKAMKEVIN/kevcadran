@@ -1,12 +1,13 @@
 package dev.kevin.kevcadran
 
-import dev.kevin.kevcadran.domain.model.Bus
-import dev.kevin.kevcadran.domain.model.Dest
-import dev.kevin.kevcadran.domain.model.Dir
 import dev.kevin.kevcadran.domain.model.GameState
 import dev.kevin.kevcadran.domain.model.Level
+import dev.kevin.kevcadran.domain.model.Link
 import dev.kevin.kevcadran.domain.model.MoveResult
 import dev.kevin.kevcadran.domain.model.Progress
+import dev.kevin.kevcadran.domain.model.Ray
+import dev.kevin.kevcadran.domain.model.Ring
+import dev.kevin.kevcadran.domain.model.Sym
 import dev.kevin.kevcadran.domain.repository.ProgressRepository
 import dev.kevin.kevcadran.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,35 +31,26 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Un disque écrit avec les codes des symboles (« SLCFLC »), grippé si [handle] est faux. */
+fun ring(
+    codes: String,
+    handle: Boolean = true,
+) = Ring(codes.map { requireNotNull(Sym.of(it)) }, handle)
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
-
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
+/**
+ * Trois disques de six secteurs, soleil en haut à la rotation 0. Le disque 2 entraîne le 1 (même sens),
+ * le 1 entraîne le 0 à l'envers. Départ : (1, 5, 5), idéal 2 (disque 2 de +1, puis disque 0 de -1).
+ */
+val TRIO =
     Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
+        sectors = 6,
+        rings = listOf(ring("SLFCLF"), ring("SCLFCL"), ring("SFCLFC")),
+        rays = listOf(Ray(0, Sym.SOLEIL)),
+        links = listOf(Link(2, 1), Link(1, 0, reverse = true)),
+        start = listOf(1, 5, 5),
+        ideal = 2,
+        maxMoves = 3,
     )
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+fun GameState.play(vararg moves: Pair<Int, Int>): GameState =
+    moves.fold(this) { s, (ring, steps) -> (Rules.turn(s, ring, steps) as MoveResult.Moved).state }

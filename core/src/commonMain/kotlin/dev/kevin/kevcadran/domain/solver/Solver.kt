@@ -1,100 +1,187 @@
 package dev.kevin.kevcadran.domain.solver
 
 import dev.kevin.kevcadran.domain.model.GameState
-import dev.kevin.kevcadran.domain.model.MoveResult
+import dev.kevin.kevcadran.domain.model.Level
 import dev.kevin.kevcadran.domain.model.Status
 import dev.kevin.kevcadran.domain.rules.Rules
 
-enum class Verdict { WINNABLE, DEAD, UNKNOWN }
+enum class Verdict { WINNABLE, DEAD }
 
-/** Résultat d'une recherche : verdict, et la suite de minibus à sortir si la partie est gagnable. */
+/** Un coup : tourner [ring] de [steps] crans (signé, le plus court). */
+data class Move(
+    val ring: Int,
+    val steps: Int,
+)
+
+/** Verdict, et une suite de coups optimale si le coffre peut encore s'ouvrir dans les coups permis. */
 data class Solution(
     val verdict: Verdict,
-    val moves: List<Int> = emptyList(),
-    val nodes: Int = 0,
+    val moves: List<Move> = emptyList(),
 )
 
 /**
- * Solveur : recherche en profondeur avec mémoire des impasses. Sert à vérifier les niveaux,
- * à signaler une impasse au joueur dès qu'elle se crée et à donner un indice qui s'explique.
+ * Solveur en largeur. Les rotations des disques forment au plus 8⁵ = 32 768 positions : un parcours
+ * en largeur depuis la combinaison donne, pour chaque position, le nombre de coups idéal pour ouvrir
+ * le coffre (un coup = un disque tourné d'autant de crans qu'on veut). Chaque coup a son inverse,
+ * donc la distance depuis la combinaison est aussi la distance vers elle.
  */
-object Solver {
-    const val DEFAULT_BUDGET = 60_000
+class Solver(
+    val level: Level,
+) {
+    private val sectors = level.sectors
+    private val count = level.rings.size
+    private val distances: IntArray
 
-    fun solve(
-        state: GameState,
-        budget: Int = DEFAULT_BUDGET,
-    ): Solution {
-        if (state.status == Status.WON) return Solution(Verdict.WINNABLE)
-        if (state.status == Status.LOST) return Solution(Verdict.DEAD)
-        val search = Search(budget)
-        val path = ArrayList<Int>()
-        val verdict = search.run(state, path)
-        return Solution(verdict, if (verdict == Verdict.WINNABLE) path.reversed() else emptyList(), search.nodes)
-    }
+    /** La combinaison : la rotation de chaque disque qui l'aligne. */
+    val goal: List<Int> = level.rings.indices.map { ring -> (0 until sectors).first { Rules.isAligned(level, ring, it) } }
 
-    private class Search(
-        private val budget: Int,
-    ) {
-        private val dead = HashSet<Key>()
-        var nodes = 0
-
-        /** [path] reçoit les coups gagnants, du dernier au premier. */
-        fun run(
-            state: GameState,
-            path: MutableList<Int>,
-        ): Verdict {
-            val key = keyOf(state)
-            if (key in dead) return Verdict.DEAD
-            if (++nodes > budget) return Verdict.UNKNOWN
-            var unknown = false
-            for (busId in ordered(state)) {
-                val next = (Rules.tap(state, busId) as? MoveResult.Moved)?.state ?: continue
-                val verdict =
-                    when (next.status) {
-                        Status.WON -> Verdict.WINNABLE
-                        Status.LOST -> Verdict.DEAD
-                        Status.PLAYING -> run(next, path)
+    init {
+        var size = 1
+        repeat(count) { size *= sectors }
+        distances = IntArray(size) { UNREACHED }
+        val start = encode(goal)
+        distances[start] = 0
+        val queue = IntArray(size)
+        var head = 0
+        var tail = 0
+        queue[tail++] = start
+        val digits = IntArray(count)
+        val handles = level.rings.indices.filter { level.rings[it].handle }
+        while (head < tail) {
+            val code = queue[head++]
+            decodeInto(code, digits)
+            for (ring in handles) {
+                val effect = Rules.effect(level, ring)
+                for (k in 1 until sectors) {
+                    var next = 0
+                    var unit = 1
+                    for (i in 0 until count) {
+                        var d = digits[i]
+                        effect.forEach { if (it.ring == i) d += it.steps * k }
+                        next += Rules.norm(d, sectors) * unit
+                        unit *= sectors
                     }
-                if (verdict == Verdict.WINNABLE) {
-                    path += busId
-                    return verdict
+                    if (distances[next] == UNREACHED) {
+                        distances[next] = distances[code] + 1
+                        queue[tail++] = next
+                    }
                 }
-                if (verdict == Verdict.UNKNOWN) unknown = true
-            }
-            if (unknown) return Verdict.UNKNOWN
-            dead += key
-            return Verdict.DEAD
-        }
-
-        /** Les minibus attendus par les prochains voyageurs d'abord : la recherche trouve vite. */
-        private fun ordered(state: GameState): List<Int> {
-            val level = state.level
-            val soon = level.queue.subList(state.served, minOf(level.queue.size, state.served + LOOKAHEAD))
-            return Rules.exitable(state).sortedBy { id ->
-                val i = soon.indexOf(level.buses[id].dest)
-                if (i < 0) LOOKAHEAD else i
             }
         }
     }
 
-    private data class Key(
-        val yard: Long,
-        val quay: Long,
-    )
+    /** Nombre de positions atteignables depuis la combinaison. */
+    val reachable: Int get() = distances.count { it != UNREACHED }
 
-    /** La position des minibus à quai ne change rien à l'issue : clé triée. */
-    private fun keyOf(state: GameState): Key {
-        var packed = 0L
-        state.quay
-            .filterNotNull()
-            .map { (it.busId shl BOARD_BITS) or it.boarded }
-            .sorted()
-            .forEach { packed = packed * PACK_BASE + it + 1 }
-        return Key(state.yard, packed)
+    /** Coups idéaux pour ouvrir le coffre depuis [rotations], ou -1 si c'est impossible. */
+    fun distance(rotations: List<Int>): Int = distances[encode(rotations)]
+
+    /** Toutes les positions à exactement [d] coups de la combinaison. */
+    fun positionsAt(d: Int): List<List<Int>> = distances.indices.filter { distances[it] == d }.map { decode(it) }
+
+    /**
+     * Coups encore nécessaires depuis [state], en comptant que retourner le dernier disque est gratuit.
+     * Renvoie -1 si le coffre ne peut plus s'ouvrir.
+     */
+    fun remaining(state: GameState): Int {
+        if (state.status == Status.WON) return 0
+        var best = distance(state.rotations)
+        val last = state.last ?: return best
+        for (k in 1 until sectors) {
+            val d = distance(Rules.apply(level, state.rotations, last.ring, k))
+            if (d >= 0 && (best < 0 || d < best)) best = d
+        }
+        return best
     }
 
-    private const val LOOKAHEAD = 8
-    private const val BOARD_BITS = 3
-    private const val PACK_BASE = 513L
+    fun verdict(state: GameState): Verdict {
+        if (state.status == Status.WON) return Verdict.WINNABLE
+        if (state.status == Status.LOST) return Verdict.DEAD
+        val need = remaining(state)
+        return if (need >= 0 && need <= state.movesLeft) Verdict.WINNABLE else Verdict.DEAD
+    }
+
+    /** Une suite de coups optimale depuis [state] (vide si la partie est gagnée ou perdue d'avance). */
+    fun solve(state: GameState): Solution {
+        val verdict = verdict(state)
+        if (verdict == Verdict.DEAD || state.status != Status.PLAYING) return Solution(verdict)
+        val moves = ArrayList<Move>()
+        var rotations = state.rotations
+        val first = bestMove(state) ?: return Solution(verdict)
+        moves += first
+        rotations = Rules.apply(level, rotations, first.ring, first.steps)
+        while (distance(rotations) > 0) {
+            val move = descend(rotations, distance(rotations)) ?: break
+            moves += move
+            rotations = Rules.apply(level, rotations, move.ring, move.steps)
+        }
+        return Solution(verdict, moves)
+    }
+
+    /** Le meilleur coup depuis [state] : il rapproche de la combinaison et aligne le plus de disques possible. */
+    fun bestMove(state: GameState): Move? {
+        if (state.status != Status.PLAYING) return null
+        val need = remaining(state)
+        if (need < 0) return null
+        val last = state.last
+        // Retoucher le dernier disque est gratuit : c'est le bon geste s'il fait gagner un coup.
+        if (last != null && need < distance(state.rotations)) {
+            return candidates(state.rotations, listOf(last.ring)).filter { distance(it.second) == need }.maxWithOrNull(order)?.first
+        }
+        return descend(state.rotations, need)
+    }
+
+    private fun descend(
+        rotations: List<Int>,
+        need: Int,
+    ): Move? =
+        candidates(rotations, level.rings.indices.filter { level.rings[it].handle })
+            .filter { distance(it.second) == need - 1 }
+            .maxWithOrNull(order)
+            ?.first
+
+    private fun candidates(
+        rotations: List<Int>,
+        rings: List<Int>,
+    ): List<Pair<Move, List<Int>>> =
+        rings.flatMap { ring ->
+            (1 until sectors).map { k ->
+                val move = Move(ring, Rules.shortest(k, sectors))
+                move to Rules.apply(level, rotations, ring, k)
+            }
+        }
+
+    /** Préférer le coup qui aligne le plus de disques, puis le plus court, puis le disque le plus extérieur. */
+    private val order: Comparator<Pair<Move, List<Int>>> =
+        compareBy<Pair<Move, List<Int>>> { (_, r) -> r.withIndex().count { (i, v) -> Rules.isAligned(level, i, v) } }
+            .thenBy { -kotlin.math.abs(it.first.steps) }
+            .thenBy { it.first.steps }
+            .thenBy { it.first.ring }
+
+    private fun encode(rotations: List<Int>): Int {
+        var code = 0
+        var unit = 1
+        for (r in rotations) {
+            code += Rules.norm(r, sectors) * unit
+            unit *= sectors
+        }
+        return code
+    }
+
+    private fun decodeInto(
+        code: Int,
+        out: IntArray,
+    ) {
+        var c = code
+        for (i in 0 until count) {
+            out[i] = c % sectors
+            c /= sectors
+        }
+    }
+
+    private fun decode(code: Int): List<Int> = IntArray(count).also { decodeInto(code, it) }.toList()
+
+    private companion object {
+        const val UNREACHED = -1
+    }
 }

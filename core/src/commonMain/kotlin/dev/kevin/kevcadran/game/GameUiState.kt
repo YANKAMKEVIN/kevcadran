@@ -6,8 +6,9 @@ import dev.kevin.kevcadran.domain.model.Blocker
 import dev.kevin.kevcadran.domain.model.GameState
 import dev.kevin.kevcadran.domain.model.LossReason
 import dev.kevin.kevcadran.domain.session.Hint
+import dev.kevin.kevcadran.scene.DialScene
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un niveau de la route, ou le coffre du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -28,49 +29,69 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Niveaux restants avant le prochain coffre (route seulement). */
+        /** Coups joués et coups idéaux : la phrase de victoire nomme la performance. */
+        val moves: Int,
+        val ideal: Int,
+        /** Niveaux restants avant le prochain coffre-trésor (route seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Atelier dont le coffre-trésor vient de s'ouvrir, ou -1. */
         val chest: Int,
         /** Nouveauté qui arrive au niveau suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après ce coffre du jour, ou 0 sur la route. */
         val streak: Int,
     ) : Overlay
 
     data class Lost(
         val reason: LossReason,
+        /** Coups permis par le ressort. */
+        val allowed: Int,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
+/** Un disque qu'on ne peut pas tourner : l'écran dit pourquoi. */
 data class BlockedTap(
-    val busId: Int,
+    val ring: Int,
     val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
+    /** Change à chaque essai, pour rejouer l'effet. */
     val stamp: Int,
+)
+
+/** Ce que montre la main du tutoriel : quel disque, et dans quel sens. */
+data class Pointer(
+    val ring: Int,
+    val steps: Int,
 )
 
 data class GameUiState(
     val mode: GameMode,
-    val game: GameState,
+    /** `null` tant que le coffre se prépare (génération et solveur, hors du fil principal). */
+    val game: GameState? = null,
+    /** La scène animée du coffre, prête en même temps que [game]. */
+    val scene: DialScene? = null,
     val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
+    /** Le coffre ne peut plus s'ouvrir dans les coups permis : le bouton Annuler se signale. */
     val deadEnd: Boolean = false,
     val hint: Hint? = null,
     val blocked: BlockedTap? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
-    val pointAt: Int? = null,
+    /** Disque montré par la main du tutoriel. */
+    val pointAt: Pointer? = null,
     val overlay: Overlay = Overlay.None,
     /** Prochaine nouveauté de la route, annoncée sous le plateau. */
     val upcoming: Feature? = null,
 )
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Le joueur tourne un disque de [steps] crans ; [released] est l'avance déjà montrée sous le doigt. */
+    data class Turned(
+        val ring: Int,
+        val steps: Int,
+        val released: Float = 0f,
     ) : GameEvent
+
+    /** Le doigt vient de passer un cran pendant l'aperçu (son et vibration). */
+    data object Notched : GameEvent
 
     data object UndoClicked : GameEvent
 
@@ -90,14 +111,21 @@ sealed interface GameEvent {
     data object HomeClicked : GameEvent
 }
 
-/** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
+/** Sons et vibrations du coffre (fournis par l'appli, muets en test). */
 interface BoardFeedback {
-    fun exit()
+    fun turn()
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    /** Un cran passe sous le doigt. */
+    fun notch()
 
-    fun depart()
+    /** Un lien entraîne un autre disque. */
+    fun drive()
+
+    /** Le disque [ring] vient de s'aligner (chaque disque a sa note). */
+    fun align(ring: Int)
+
+    /** Les pênes se retirent : le coffre s'ouvre. */
+    fun open()
 
     fun blocked()
 
@@ -110,11 +138,15 @@ interface BoardFeedback {
     fun lose()
 
     object Silent : BoardFeedback {
-        override fun exit() = Unit
+        override fun turn() = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun notch() = Unit
 
-        override fun depart() = Unit
+        override fun drive() = Unit
+
+        override fun align(ring: Int) = Unit
+
+        override fun open() = Unit
 
         override fun blocked() = Unit
 

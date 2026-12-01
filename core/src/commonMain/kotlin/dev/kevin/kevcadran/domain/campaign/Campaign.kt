@@ -2,27 +2,30 @@ package dev.kevin.kevcadran.domain.campaign
 
 import dev.kevin.kevcadran.domain.generator.GenParams
 import dev.kevin.kevcadran.domain.generator.LevelGenerator
-import dev.kevin.kevcadran.domain.model.Bus
-import dev.kevin.kevcadran.domain.model.Dest
-import dev.kevin.kevcadran.domain.model.Dir
 import dev.kevin.kevcadran.domain.model.Level
 
 /** Une nouveauté de la route, annoncée à l'avance puis débloquée à son niveau. */
 enum class Feature(
     val level: Int,
 ) {
-    LONG_BUS(11),
-    STALLS(21),
-    MYSTERY(31),
+    /** Liens croisés : le disque entraîné tourne dans l'autre sens. */
+    REVERSE(11),
+
+    /** Disques grippés : sans poignée, ils ne bougent que par un lien. */
+    STUCK(21),
+
+    /** Deux rayons à aligner en même temps. */
+    TWO_RAYS(31),
 }
 
 /** Ce que le premier passage d'un niveau apprend au joueur (une règle à la fois, par l'action). */
-enum class Lesson { TAP, BLOCKED, QUEUE, UNDO }
+enum class Lesson { TURN, NOTCHES, LINK, UNDO }
 
 /**
- * La route : 60 niveaux en 6 gares de 10. Les quatre premiers sont faits main (ils apprennent les
- * règles), les autres sortent du générateur avec une graine choisie pour suivre la courbe de difficulté.
- * Après le niveau 60, la route continue sans fin avec des niveaux générés : pas de mur.
+ * La route : 60 coffres en 6 ateliers de 10. Les quatre premiers sont faits main (ils apprennent les
+ * règles), les autres sont sortis du générateur puis figés dans [FrozenLevels] (tous revérifiés par le
+ * solveur dans les tests). Après le niveau 60, la route continue sans fin avec des coffres générés à la
+ * volée (hors du fil principal) : pas de mur.
  */
 object Campaign {
     const val LEVELS = 60
@@ -31,183 +34,66 @@ object Campaign {
 
     fun level(number: Int): Level {
         require(number >= 1) { "Les niveaux commencent à 1" }
-        HANDMADE.getOrNull(number - 1)?.let { return it }
+        FrozenLevels.ALL.getOrNull(number - 1)?.let { return checkNotNull(LevelCodec.decode(it)) { "Niveau $number abîmé" } }
         return LevelGenerator.generate(params(number), seed(number))
     }
 
+    /** Vrai si le niveau doit être généré (au-delà de la route) : à faire hors du fil principal. */
+    fun isGenerated(number: Int): Boolean = number > FrozenLevels.ALL.size
+
     fun lesson(number: Int): Lesson? = Lesson.entries.getOrNull(number - 1)
 
-    /** Gare (0..5) du niveau ; au-delà de la route, la dernière. */
+    /** Atelier (0..5) du niveau ; au-delà de la route, le dernier. */
     fun stage(number: Int): Int = ((number - 1) / STAGE).coerceIn(0, STAGES - 1)
 
-    /** Niveaux corsés : le 5e et le 10e de chaque gare. */
+    /** Niveaux corsés : le 5e et le 10e de chaque atelier. */
     fun isHard(number: Int): Boolean = number > STAGE / 2 && number % (STAGE / 2) == 0
 
     /** Nouveauté qui apparaît exactement à ce niveau. */
     fun unlockedAt(number: Int): Feature? = Feature.entries.firstOrNull { it.level == number }
 
-    /** Niveaux qu'il reste à gagner avant le prochain coffre, une fois [won] niveaux gagnés (1..10). */
+    /** Niveaux qu'il reste à gagner avant le prochain coffre-trésor, une fois [won] niveaux gagnés (1..10). */
     fun toNextChest(won: Int): Int = STAGE - won % STAGE
 
-    /** Coffres ouverts après [won] niveaux gagnés. */
+    /** Coffres-trésors ouverts après [won] niveaux gagnés. */
     fun chests(won: Int): Int = (won / STAGE).coerceAtMost(STAGES)
 
-    fun seed(number: Int): Long = if (number <= LEVELS) SEEDS[number - 1] else ENDLESS_SEED + number
+    fun seed(number: Int): Long = BASE_SEED + number * SEED_STEP
 
-    /** Paramètres du générateur : la cour grandit de gare en gare, avec un répit après chaque niveau corsé. */
+    /**
+     * Paramètres du générateur : les coffres grossissent d'atelier en atelier, le nombre de coups idéal
+     * monte au fil des dix niveaux, et les niveaux corsés laissent moins de marge.
+     */
     fun params(number: Int): GenParams {
         val stage = stage(number)
         val step = if (number > LEVELS) STAGE - 1 else (number - 1) % STAGE
         val hard = isHard(number) || number > LEVELS
         val base = STAGE_PARAMS[stage]
-        val extra = (step / GROWTH) + if (hard) 1 else 0
+        val rings = (base.rings + if (step >= RING_STEP || hard) 1 else 0).coerceAtMost(Level.MAX_RINGS)
+        val handles = rings - base.stuck
+        val ideal = (base.ideal + (if (step >= IDEAL_STEP) 1 else 0) + (if (hard) 1 else 0)).coerceAtMost(handles)
         return base.copy(
-            buses = base.buses + extra,
-            window = if (hard) base.slots else base.window,
-            jam = base.jam + if (hard) 2 else 0,
-            minLayers = base.minLayers + if (hard) 1 else 0,
+            rings = rings,
+            links = base.links + step / LINK_STEP,
+            ideal = ideal,
+            slack = if (hard) (base.slack - 1).coerceAtLeast(MIN_HARD_SLACK) else base.slack,
         )
     }
 
-    private const val GROWTH = 4
-    private const val ENDLESS_SEED = 7_000L
+    private const val BASE_SEED = 17_000L
+    private const val SEED_STEP = 101L
+    private const val RING_STEP = 6
+    private const val IDEAL_STEP = 4
+    private const val LINK_STEP = 4
+    private const val MIN_HARD_SLACK = 0
 
     private val STAGE_PARAMS =
         listOf(
-            GenParams(5, 5, buses = 4, dests = 3, slots = 3, window = 2, jam = 2),
-            GenParams(6, 6, buses = 7, dests = 3, slots = 4, window = 3, longRatio = 0.25, jam = 3, minLayers = 2),
-            GenParams(6, 7, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.25, stalls = 2, jam = 3, minLayers = 3),
-            GenParams(7, 7, buses = 11, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, mystery = true, minLayers = 3),
-            GenParams(
-                7,
-                7,
-                buses = 13,
-                dests = 5,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-            GenParams(
-                7,
-                8,
-                buses = 15,
-                dests = 6,
-                slots = 5,
-                window = 4,
-                longRatio = 0.3,
-                stalls = 3,
-                mystery = true,
-                jam = 4,
-                minLayers = 4,
-            ),
-        )
-
-    private fun bus(
-        id: Int,
-        x: Int,
-        y: Int,
-        dir: Dir,
-        dest: Dest,
-    ) = Bus(id, x, y, 2, dir, dest)
-
-    /** Niveaux faits main : un geste, un blocage, la file, puis le retour en arrière. */
-    private val HANDMADE: List<Level> =
-        listOf(
-            Level(4, 4, listOf(bus(0, 1, 1, Dir.E, Dest.MARCHE)), List(4) { Dest.MARCHE }, slots = 3),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.PLAGE)),
-                List(8) { Dest.PLAGE },
-                slots = 3,
-            ),
-            Level(
-                4,
-                4,
-                listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-                List(4) { Dest.MARCHE } + List(4) { Dest.VILLAGE } + List(4) { Dest.PLAGE },
-                slots = 2,
-            ),
-            Level(
-                5,
-                4,
-                listOf(
-                    bus(0, 0, 0, Dir.E, Dest.MARCHE),
-                    bus(1, 3, 0, Dir.S, Dest.PLAGE),
-                    bus(2, 0, 2, Dir.N, Dest.VILLAGE),
-                    bus(3, 1, 3, Dir.E, Dest.PLAGE),
-                ),
-                List(4) { Dest.PLAGE } + List(4) { Dest.MARCHE } + List(4) { Dest.PLAGE } + List(4) { Dest.VILLAGE },
-                slots = 2,
-            ),
-        )
-
-    /** Graines retenues par `outils/ChoisirGraines` (une par niveau, les quatre premières inutilisées). */
-    private val SEEDS: LongArray =
-        longArrayOf(
-            0,
-            0,
-            0,
-            0,
-            5000,
-            6000,
-            7001,
-            8002,
-            9000,
-            10008,
-            11000,
-            12004,
-            13011,
-            14002,
-            15005,
-            16003,
-            17006,
-            18000,
-            19001,
-            20004,
-            21001,
-            22001,
-            23006,
-            24001,
-            25001,
-            26000,
-            27004,
-            28000,
-            29000,
-            30004,
-            31002,
-            32001,
-            33003,
-            34000,
-            35000,
-            36002,
-            37004,
-            38004,
-            39001,
-            40000,
-            41000,
-            42001,
-            43002,
-            44006,
-            45001,
-            46001,
-            47009,
-            48004,
-            49006,
-            50008,
-            51000,
-            52000,
-            53010,
-            54005,
-            55002,
-            56009,
-            57000,
-            58014,
-            59001,
-            60003,
+            GenParams(rings = 2, sectors = 6, symbols = 4, rays = 1, links = 1, ideal = 1, slack = 3),
+            GenParams(rings = 3, sectors = 6, symbols = 4, rays = 1, links = 2, reverse = 0.5, ideal = 2, slack = 2),
+            GenParams(rings = 4, sectors = 6, symbols = 5, rays = 1, links = 3, reverse = 0.4, stuck = 1, ideal = 2, slack = 2),
+            GenParams(rings = 4, sectors = 8, symbols = 5, rays = 2, links = 3, reverse = 0.4, stuck = 1, ideal = 2, slack = 1),
+            GenParams(rings = 4, sectors = 8, symbols = 6, rays = 2, links = 3, reverse = 0.4, stuck = 1, ideal = 3, slack = 1),
+            GenParams(rings = 4, sectors = 8, symbols = 6, rays = 2, links = 4, reverse = 0.5, stuck = 1, ideal = 3, slack = 1),
         )
 }

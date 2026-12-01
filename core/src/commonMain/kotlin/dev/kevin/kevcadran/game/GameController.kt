@@ -10,6 +10,7 @@ import dev.kevin.kevcadran.domain.model.MoveResult
 import dev.kevin.kevcadran.domain.model.Status
 import dev.kevin.kevcadran.domain.session.GameSession
 import dev.kevin.kevcadran.domain.session.Hint
+import dev.kevin.kevcadran.domain.session.Hints
 import dev.kevin.kevcadran.domain.session.SavedRun
 import dev.kevin.kevcadran.domain.solver.Solver
 import dev.kevin.kevcadran.domain.solver.Verdict
@@ -18,9 +19,9 @@ import dev.kevin.kevcadran.domain.usecase.RecordDailyWinUseCase
 import dev.kevin.kevcadran.domain.usecase.RecordWinUseCase
 import dev.kevin.kevcadran.domain.usecase.SaveDailyRunUseCase
 import dev.kevin.kevcadran.domain.usecase.SaveRunUseCase
-import dev.kevin.kevcadran.scene.BoardScene
 import dev.kevin.kevcadran.scene.Cue
 import dev.kevin.kevcadran.scene.CueKind
+import dev.kevin.kevcadran.scene.DialScene
 import dev.kevin.kevcadran.scene.Timing
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -44,54 +45,63 @@ class GameDeps(
     val timing: Timing,
     /** Horloge monotone en millisecondes, partagée avec l'écran qui dessine la scène. */
     val clock: () -> Long,
-    /** Fil de calcul du solveur (indices, impasses). */
+    /** Fil de calcul : génération des coffres et solveur en largeur, jamais sur le fil principal. */
     val solver: CoroutineDispatcher,
 )
 
 /**
- * Le déroulé d'une partie, en Kotlin pur : il applique les touchers aux règles, programme la scène
- * animée et les sons, sauvegarde à chaque coup, signale les impasses et présente victoire ou échec
- * une fois les animations finies.
+ * Le déroulé d'une partie, en Kotlin pur : il prépare le coffre hors du fil principal, applique les
+ * gestes aux règles, programme la scène animée et les sons, sauvegarde à chaque coup, signale les
+ * impasses et présente victoire ou échec une fois les animations finies.
  */
 class GameController(
     val mode: GameMode,
     private val deps: GameDeps,
     private val scope: CoroutineScope,
 ) {
-    val level: Level
-    private val session: GameSession
-    val scene: BoardScene
-    private val mutable: MutableStateFlow<GameUiState>
+    private lateinit var session: GameSession
+    private lateinit var scene: DialScene
+    private val mutable = MutableStateFlow(GameUiState(mode, lesson = lesson(), upcoming = upcoming()))
     private var blockedStamp = 0
     private var outcome: Job? = null
-    private var analysis: Job? = null
+    private val sounds = ArrayList<Job>()
 
-    val state: StateFlow<GameUiState>
+    val state: StateFlow<GameUiState> = mutable.asStateFlow()
+
+    private val ready: Boolean get() = mutable.value.game != null
 
     init {
         val progress = deps.observeProgress().value
-        val saved: SavedRun?
-        when (mode) {
-            is GameMode.Route -> {
-                level = Campaign.level(mode.number)
-                saved = progress.run.takeIf { mode.number == progress.level }
+        val saved: SavedRun? =
+            when (mode) {
+                is GameMode.Route -> progress.run.takeIf { mode.number == progress.level }
+                is GameMode.Daily -> progress.daily.run.takeIf { progress.daily.runDay == mode.day }
             }
-            is GameMode.Daily -> {
-                level = Daily.level(mode.day)
-                saved = progress.daily.run.takeIf { progress.daily.runDay == mode.day }
-            }
+        scope.launch {
+            val prepared = withContext(deps.solver) { prepare(saved ?: SavedRun()) }
+            session = prepared
+            scene = DialScene(prepared.level, deps.timing).also { it.reset(prepared.state) }
+            mutable.update { snapshot(it).copy(scene = scene) }
+            if (session.state.status == Status.LOST) mutable.update { it.copy(overlay = lostOverlay()) }
+            analyse()
         }
-        session = GameSession(level, saved ?: SavedRun())
-        scene = BoardScene(level, deps.timing).also { it.reset(session.state) }
-        mutable = MutableStateFlow(snapshot(GameUiState(mode, session.state)))
-        state = mutable.asStateFlow()
-        if (session.state.status == Status.LOST) mutable.update { it.copy(overlay = lostOverlay()) }
-        analyse()
+    }
+
+    /** Coffre, solveur en largeur et partie reprise : tout ce qui coûte se fait ici, hors du fil principal. */
+    private fun prepare(saved: SavedRun): GameSession {
+        val level: Level =
+            when (mode) {
+                is GameMode.Route -> Campaign.level(mode.number)
+                is GameMode.Daily -> Daily.level(mode.day)
+            }
+        return GameSession(level, Solver(level), saved)
     }
 
     fun onEvent(event: GameEvent) {
+        if (!ready) return
         when (event) {
-            is GameEvent.BusTapped -> tap(event.busId)
+            is GameEvent.Turned -> turn(event)
+            GameEvent.Notched -> if (state.value.overlay == Overlay.None) deps.feedback.notch()
             GameEvent.UndoClicked -> undo()
             GameEvent.HintClicked -> hint()
             GameEvent.RestartClicked -> restart()
@@ -102,11 +112,12 @@ class GameController(
         }
     }
 
-    private fun tap(busId: Int) {
+    private fun turn(event: GameEvent.Turned) {
         if (state.value.overlay != Overlay.None) return
-        when (val result = session.tap(busId)) {
+        when (val result = session.turn(event.ring, event.steps)) {
             is MoveResult.Moved -> {
-                play(scene.apply(result.events, deps.clock()))
+                val won = result.state.status == Status.WON
+                play(scene.apply(result.turn, won, deps.clock(), event.released))
                 save()
                 mutable.update { snapshot(it).copy(hint = null, blocked = null, deadEnd = false) }
                 when (result.state.status) {
@@ -116,9 +127,9 @@ class GameController(
                 }
             }
             is MoveResult.Blocked -> {
-                scene.bump(busId, deps.clock())
+                scene.bump(event.ring, deps.clock())
                 deps.feedback.blocked()
-                mutable.update { it.copy(blocked = BlockedTap(busId, result.by, ++blockedStamp)) }
+                mutable.update { it.copy(blocked = BlockedTap(event.ring, result.by, ++blockedStamp)) }
             }
             MoveResult.Ignored -> Unit
         }
@@ -127,6 +138,7 @@ class GameController(
     private fun undo() {
         if (!session.undo()) return
         outcome?.cancel()
+        stopSounds()
         scene.reset(session.state)
         deps.feedback.undo()
         save()
@@ -136,6 +148,7 @@ class GameController(
 
     private fun restart() {
         outcome?.cancel()
+        stopSounds()
         session.restart()
         scene.reset(session.state)
         save()
@@ -148,35 +161,24 @@ class GameController(
         deps.feedback.hint()
         session.useHint()
         save()
-        val current = session.state
-        scope.launch {
-            val hint = withContext(deps.solver) { GameSession.hintFor(current) }
-            if (session.state !== current) return@launch
-            mutable.update { it.copy(hint = hint, deadEnd = it.deadEnd || hint == Hint.Undo) }
-        }
+        val hint = Hints.hintFor(session.state, session.solver)
+        mutable.update { it.copy(hint = hint, deadEnd = it.deadEnd || hint == Hint.Undo) }
     }
 
-    /** Cherche en arrière-plan si la position reste gagnable, et quel minibus montrer pendant le tutoriel. */
+    /** Le coffre peut-il encore s'ouvrir dans les coups permis ? Et quel disque montrer pendant le tutoriel ? */
     private fun analyse() {
-        analysis?.cancel()
         if (session.state.status != Status.PLAYING) return
-        val current = session.state
         val teaching = lesson() != null && lesson() != Lesson.UNDO
-        analysis =
-            scope.launch {
-                val solution = withContext(deps.solver) { Solver.solve(current, ANALYSIS_BUDGET) }
-                if (session.state !== current) return@launch
-                mutable.update {
-                    it.copy(
-                        deadEnd = solution.verdict == Verdict.DEAD,
-                        pointAt = if (teaching) solution.moves.firstOrNull() else null,
-                    )
-                }
-            }
+        val solver = session.solver
+        val dead = solver.verdict(session.state) == Verdict.DEAD
+        val pointer = if (teaching && !dead) solver.bestMove(session.state)?.let { Pointer(it.ring, it.steps) } else null
+        mutable.update { it.copy(deadEnd = dead, pointAt = pointer) }
     }
 
     private fun won() {
         val stars = session.stars()
+        val moves = session.state.moves
+        val ideal = session.level.ideal
         val overlay =
             when (mode) {
                 is GameMode.Route -> {
@@ -185,6 +187,8 @@ class GameController(
                     Overlay.Won(
                         stars = stars,
                         title = (mode.number * TITLE_STEP + stars) % VICTORY_TITLES,
+                        moves = moves,
+                        ideal = ideal,
                         toChest = if (onRoute) Campaign.toNextChest(mode.number) % Campaign.STAGE else 0,
                         chest = if (onRoute && mode.number % Campaign.STAGE == 0) mode.number / Campaign.STAGE - 1 else -1,
                         unlocks = Campaign.unlockedAt(mode.number + 1),
@@ -197,7 +201,8 @@ class GameController(
                         deps
                             .observeProgress()
                             .value.daily.streak
-                    Overlay.Won(stars, ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES, 0, -1, null, streak)
+                    val title = ((mode.day % VICTORY_TITLES).toInt() + stars) % VICTORY_TITLES
+                    Overlay.Won(stars, title, moves, ideal, 0, -1, null, streak)
                 }
             }
         conclude(overlay) { deps.feedback.win() }
@@ -205,7 +210,7 @@ class GameController(
 
     private fun lost() = conclude(lostOverlay()) { deps.feedback.lose() }
 
-    private fun lostOverlay(): Overlay = Overlay.Lost(session.state.loss ?: LossReason.QUAY_FULL)
+    private fun lostOverlay(): Overlay = Overlay.Lost(session.state.loss ?: LossReason.OUT_OF_MOVES, session.level.maxMoves)
 
     /** Présente l'issue une fois les animations du dernier coup terminées. */
     private fun conclude(
@@ -223,16 +228,25 @@ class GameController(
 
     private fun play(cues: List<Cue>) {
         if (cues.isEmpty()) return
-        scope.launch {
-            for (cue in cues) {
-                delay((cue.at - deps.clock()).coerceAtLeast(0).coerceAtMost(MAX_CUE_DELAY))
-                when (cue.kind) {
-                    CueKind.EXIT -> deps.feedback.exit()
-                    CueKind.HOP -> deps.feedback.hop(cue.step)
-                    CueKind.DEPART -> deps.feedback.depart()
+        sounds.removeAll { it.isCompleted }
+        sounds +=
+            scope.launch {
+                for (cue in cues) {
+                    delay((cue.at - deps.clock()).coerceAtLeast(0).coerceAtMost(MAX_CUE_DELAY))
+                    when (cue.kind) {
+                        CueKind.TURN -> deps.feedback.turn()
+                        CueKind.DRIVE -> deps.feedback.drive()
+                        CueKind.ALIGN -> deps.feedback.align(cue.step)
+                        CueKind.OPEN -> deps.feedback.open()
+                    }
                 }
             }
-        }
+    }
+
+    /** Un retour en arrière fait taire les sons encore programmés du coup annulé. */
+    private fun stopSounds() {
+        sounds.forEach { it.cancel() }
+        sounds.clear()
     }
 
     private fun save() {
@@ -254,8 +268,6 @@ class GameController(
         previous.copy(
             game = session.state,
             canUndo = session.canUndo,
-            lesson = lesson(),
-            upcoming = upcoming(),
             pointAt = null,
         )
 
@@ -263,7 +275,6 @@ class GameController(
         /** Nombre de titres de victoire différents. */
         const val VICTORY_TITLES = 8
         private const val TITLE_STEP = 3
-        private const val ANALYSIS_BUDGET = 20_000
         private const val MAX_CUE_DELAY = 5_000L
     }
 }
