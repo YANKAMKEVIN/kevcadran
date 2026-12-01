@@ -148,7 +148,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les gares finies et montre la gare en cours`() =
+    fun `le carnet scelle les ateliers finis et montre l atelier en cours`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
             navigator.open(Route.Album)
@@ -185,7 +185,7 @@ class ViewModelsTest {
             navigator.open(Route.Game(GameMode.Route(1)))
             val vm = game(repo, GameMode.Route(1), sounds)
             assertTrue(vm.now() >= 0)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.Turned(0, 1))
             val won = assertIs<Overlay.Won>(vm.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(2, repo.progress.value.level)
@@ -206,13 +206,13 @@ class ViewModelsTest {
             assertEquals(Overlay.Pause, vm.state.value.overlay)
             vm.onBack()
             assertEquals(Overlay.None, vm.state.value.overlay)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.Turned(0, 1))
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `accueil depuis la pause et suite du depart du jour ramenent a l'accueil`() =
+    fun `accueil depuis la pause et suite du coffre du jour ramenent a l'accueil`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 9))
             navigator.open(Route.Game(GameMode.Daily(day)))

@@ -78,37 +78,61 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+def aligne() -> None:
+    """Un disque s'aligne sous son rayon : une note par disque, du centre vers le bord, qui monte la gamme."""
+    for i, midi in enumerate(PENTA[:5]):
+        mix = np.zeros(int(0.42 * RATE))
+        pose(mix, lamelle(midi, 0.4), 0.0)
+        pose(mix, lamelle(midi + 12, 0.3), 0.012, 0.25)
+        ecrire(f"aligne_{i}", mix, 0.7)
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+def declic(freq: float, seconds: float, decay: float) -> np.ndarray:
+    """Déclic métallique : un clic bref de bruit filtré et une petite résonance de laiton."""
+    x = t(seconds)
+    clic = (bruit(seconds) - passe_bas(bruit(seconds), 0.2)) * np.exp(-x * decay * 3)
+    laiton = np.sin(2 * np.pi * freq * x) * np.exp(-x * decay) + 0.4 * np.sin(2 * np.pi * freq * 2.76 * x) * np.exp(-x * decay * 2)
+    return clic * 0.6 + laiton * np.minimum(1, x * 600)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def cran() -> None:
+    """Un cran passe sous le doigt : le « tic » sec d'une molette de coffre."""
+    ecrire("cran", declic(2300, 0.05, 90), 0.5)
+
+
+def tour() -> None:
+    """Le disque tombe dans son cran : un « clac » plus grave et plus rond."""
+    mix = np.zeros(int(0.16 * RATE))
+    pose(mix, declic(900, 0.14, 40), 0.0)
+    pose(mix, declic(1600, 0.06, 80), 0.02, 0.5)
+    ecrire("tour", mix, 0.65)
+
+
+def entraine() -> None:
+    """Un lien entraîne un autre disque : un frottement d'engrenage, court et feutré."""
+    x = t(0.18)
+    frott = passe_bas(bruit(0.18), 0.35) * np.sin(np.pi * x / 0.18) ** 2
+    dents = np.sign(np.sin(2 * np.pi * 38 * x)) * 0.15 * np.exp(-x * 8)
+    ecrire("entraine", passe_bas(frott + dents, 0.4), 0.45)
+
+
+def ouverture() -> None:
+    """Le coffre s'ouvre : les pênes glissent, un « clonk » de serrure, puis la porte qui respire."""
+    mix = np.zeros(int(0.9 * RATE))
+    x = t(0.3)
+    glisse = passe_bas(bruit(0.3), 0.25) * np.sin(np.pi * x / 0.3) * np.linspace(1, 0.4, len(x))
+    pose(mix, glisse, 0.0, 0.5)
+    y = t(0.4)
+    f = 110 * np.exp(-y * 5) + 60
+    clonk = np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-y * 10)
+    pose(mix, clonk, 0.28, 0.9)
+    pose(mix, declic(1200, 0.2, 30), 0.28, 0.6)
+    pose(mix, lamelle(84, 0.5), 0.4, 0.35)
+    ecrire("ouverture", mix, 0.75)
 
 
 def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
+    """Disque grippé ou ressort à bout : un « bong » sourd et court, sans agressivité."""
     x = t(0.22)
     f = 150 * np.exp(-x * 9) + 70
     phase = 2 * np.pi * np.cumsum(f) / RATE
@@ -212,6 +236,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for build in (aligne, cran, tour, entraine, ouverture, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

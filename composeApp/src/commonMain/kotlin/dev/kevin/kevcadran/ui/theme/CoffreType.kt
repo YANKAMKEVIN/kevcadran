@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.Font
  * Nunito pour le texte. Échelle courte : six tailles.
  */
 @Immutable
-data class GareTypography(
+data class CoffreTypography(
     /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
     val display: TextStyle,
     val title: TextStyle,
@@ -34,7 +34,7 @@ data class GareTypography(
 )
 
 @Composable
-fun gareTypography(): GareTypography {
+fun coffreTypography(): CoffreTypography {
     val round =
         FontFamily(
             Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
@@ -46,27 +46,41 @@ fun gareTypography(): GareTypography {
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    return GareTypography(
-        display = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, color = GareColors.Sun),
-        title = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, color = GareColors.Ink),
+    return CoffreTypography(
+        display =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.Bold,
+                fontSize = 40.sp,
+                lineHeight = 44.sp,
+                color = CoffreColors.Sun,
+            ),
+        title =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.Bold,
+                fontSize = 28.sp,
+                lineHeight = 32.sp,
+                color = CoffreColors.Ink,
+            ),
         heading =
             TextStyle(
                 fontFamily = round,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 20.sp,
                 lineHeight = 24.sp,
-                color = GareColors.Ink,
+                color = CoffreColors.Ink,
             ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = GareColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = GareColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = GareColors.Ink),
+        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = CoffreColors.White),
+        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = CoffreColors.Ink),
+        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = CoffreColors.Ink),
         bodyStrong =
             TextStyle(
                 fontFamily = sans,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                color = GareColors.Ink,
+                color = CoffreColors.Ink,
             ),
         label =
             TextStyle(
@@ -74,7 +88,7 @@ fun gareTypography(): GareTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,
-                color = GareColors.InkSoft,
+                color = CoffreColors.InkSoft,
             ),
         caption =
             TextStyle(
@@ -82,9 +96,9 @@ fun gareTypography(): GareTypography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
-                color = GareColors.InkSoft,
+                color = CoffreColors.InkSoft,
             ),
     )
 }
 
-val LocalGareTypography = staticCompositionLocalOf<GareTypography> { error("GareTheme absent") }
+val LocalCoffreTypography = staticCompositionLocalOf<CoffreTypography> { error("CoffreTheme absent") }

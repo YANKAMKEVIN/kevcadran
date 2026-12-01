@@ -50,7 +50,7 @@ import dev.kevin.kevcadran.resources.stars
 import dev.kevin.kevcadran.resources.streak
 import dev.kevin.kevcadran.ui.components.AppButton
 import dev.kevin.kevcadran.ui.components.ButtonStyle
-import dev.kevin.kevcadran.ui.components.GareIcons
+import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.components.Mascot
 import dev.kevin.kevcadran.ui.components.Mood
 import dev.kevin.kevcadran.ui.components.OutlinedText
@@ -59,9 +59,9 @@ import dev.kevin.kevcadran.ui.components.RoundIconButton
 import dev.kevin.kevcadran.ui.components.ScreenBackground
 import dev.kevin.kevcadran.ui.components.pulse
 import dev.kevin.kevcadran.ui.text.stageName
+import dev.kevin.kevcadran.ui.theme.CoffreColors
+import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
-import dev.kevin.kevcadran.ui.theme.GareColors
-import dev.kevin.kevcadran.ui.theme.GareTheme
 import dev.kevin.kevcadran.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -75,7 +75,7 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 
 /**
  * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain niveau. Autour : le titre,
- * Zémi, la gare en cours et le prochain coffre ; le départ du jour vient en second.
+ * Bako, l'atelier en cours et le prochain coffre-trésor ; le coffre du jour vient en second.
  */
 @Composable
 fun HomeScreenContent(
@@ -95,10 +95,10 @@ fun HomeScreenContent(
                 ) {
                     OutlinedText(
                         stringResource(Res.string.app_title),
-                        GareTheme.type.display,
-                        GareColors.Ink,
+                        CoffreTheme.type.display,
+                        CoffreColors.Ink,
                         Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                        fill = Brush.verticalGradient(listOf(CoffreColors.White, CoffreColors.Sun)),
                         outlineWidth = Dimens.logoOutline,
                     )
                     Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
@@ -144,24 +144,24 @@ private fun TopRow(
         Row(
             Modifier
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(CoffreColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xs)
                 .clearAndSetSemantics { contentDescription = starsLabel },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
-            Icon(GareIcons.Star, contentDescription = null, tint = GareColors.SunDeep, modifier = Modifier.size(Dimens.star))
-            Text("${state.stars}", style = GareTheme.type.number)
+            Icon(CoffreIcons.Star, contentDescription = null, tint = CoffreColors.SunDeep, modifier = Modifier.size(Dimens.star))
+            Text("${state.stars}", style = CoffreTheme.type.number)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
             RoundIconButton(
-                GareIcons.Album,
+                CoffreIcons.Album,
                 stringResource(Res.string.album_title),
                 { onEvent(HomeEvent.AlbumClicked) },
                 Modifier.testTag("carnet"),
             )
             RoundIconButton(
-                GareIcons.Settings,
+                CoffreIcons.Settings,
                 stringResource(Res.string.settings_title),
                 { onEvent(HomeEvent.SettingsClicked) },
                 Modifier.testTag("reglages"),
@@ -170,7 +170,7 @@ private fun TopRow(
     }
 }
 
-/** Où en est la route : la gare en cours et le chemin jusqu'au prochain coffre. */
+/** Où en est la route : l'atelier en cours et le chemin jusqu'au prochain coffre-trésor. */
 @Composable
 private fun Journey(state: HomeUiState) {
     Column(
@@ -181,12 +181,12 @@ private fun Journey(state: HomeUiState) {
         val beyond = state.level > Campaign.LEVELS
         Text(
             stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
-            style = GareTheme.type.heading,
+            style = CoffreTheme.type.heading,
             textAlign = TextAlign.Center,
         )
         if (!beyond) {
             ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
-            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = GareTheme.type.label)
+            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = CoffreTheme.type.label)
         }
     }
 }
@@ -199,8 +199,8 @@ private fun Daily(
 ) {
     if (!state.dailyOpen) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Icon(GareIcons.Lock, contentDescription = null, tint = GareColors.InkSoft, modifier = Modifier.size(Dimens.star))
-            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = GareTheme.type.label)
+            Icon(CoffreIcons.Lock, contentDescription = null, tint = CoffreColors.InkSoft, modifier = Modifier.size(Dimens.star))
+            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = CoffreTheme.type.label)
         }
         return
     }
@@ -212,13 +212,13 @@ private fun Daily(
         small = true,
     )
     if (state.streak > 0) {
-        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = GareTheme.type.label)
+        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = CoffreTheme.type.label)
     } else {
-        Text(stringResource(Res.string.home_daily_pitch), style = GareTheme.type.label)
+        Text(stringResource(Res.string.home_daily_pitch), style = CoffreTheme.type.label)
     }
 }
 
-private const val BUTTON_AT = 0.7f
+private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.24f
 private const val PILL_WIDTH = 0.7f
 private const val PLAY_GROW = 0.05f
