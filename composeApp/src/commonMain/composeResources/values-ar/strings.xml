@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+    <string name="loading">باكو يجهّز الخزنة…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_daily_locked">خزنة اليوم ابتداءً من المستوى %1$d</string>
+    <string name="home_daily_done">فُتحت خزنة اليوم</string>
+    <string name="home_daily_pitch">خزنة واحدة كل يوم، نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق الكنز بعد %1$d مستوى</item>
+        <item quantity="one">صندوق الكنز بعد مستوى واحد</item>
+        <item quantity="two">صندوق الكنز بعد مستويين</item>
+        <item quantity="few">صندوق الكنز بعد %1$d مستويات</item>
+        <item quantity="many">صندوق الكنز بعد %1$d مستوى</item>
+        <item quantity="other">صندوق الكنز بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">دكان الحي</string>
+    <string name="stage_1">ورشة النسيج</string>
+    <string name="stage_2">وكالة الميناء</string>
+    <string name="stage_3">دار الإذاعة</string>
+    <string name="stage_4">تعاونية الصيادين</string>
+    <string name="stage_5">قاعة الخزائن</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">شمس</string>
+    <string name="sym_lune">قمر</string>
+    <string name="sym_cauri">ودعة</string>
+    <string name="sym_poisson">سمكة</string>
+    <string name="sym_feuille">ورقة شجر</string>
+    <string name="sym_cle">مفتاح</string>
+
+    <!-- Disques -->
+    <string name="ring_center">القرص المركزي</string>
+    <string name="ring_middle">القرص رقم %1$d</string>
+    <string name="ring_outer">القرص الكبير</string>
+    <string name="ring_label">%1$s، وتحت الشعاع: %2$s</string>
+    <string name="ring_aligned">مُحاذى</string>
+    <string name="ring_free">للتدوير</string>
+    <string name="ring_stuck">عالق، بلا مقبض</string>
+    <string name="ring_advised">مُقترَح</string>
+    <string name="ring_turn">أدِر درجة واحدة</string>
+    <plurals name="notches_right">
+        <item quantity="zero">%1$d درجة نحو اليمين</item>
+        <item quantity="one">درجة واحدة نحو اليمين</item>
+        <item quantity="two">درجتين نحو اليمين</item>
+        <item quantity="few">%1$d درجات نحو اليمين</item>
+        <item quantity="many">%1$d درجةً نحو اليمين</item>
+        <item quantity="other">%1$d درجة نحو اليمين</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="zero">%1$d درجة نحو اليسار</item>
+        <item quantity="one">درجة واحدة نحو اليسار</item>
+        <item quantity="two">درجتين نحو اليسار</item>
+        <item quantity="few">%1$d درجات نحو اليسار</item>
+        <item quantity="many">%1$d درجةً نحو اليسار</item>
+        <item quantity="other">%1$d درجة نحو اليسار</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">خزنة اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما وراء الطريق</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_ideal">3 نجوم في %1$d</string>
+    <string name="game_moves">الحركات: %1$d من %2$d مسموح بها، والمثالي %3$d</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">إعادة اللعب</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">أدِر القرص بإصبعك: ضع الشمس تحت الشعاع الذهبي.</string>
+    <string name="lesson_notches">يمكن لحركة واحدة أن تدير عدة درجات، في الاتجاهين.</string>
+    <string name="lesson_link">الوصلة تجرّ القرص الآخر معها: انظر إلى المعاينة قبل أن تُفلت.</string>
+    <string name="lesson_undo">خطوة خاطئة؟ التراجع مجاني ولا يُحتسب.</string>
+    <string name="hint_aligns">أدِر %1$s %2$s: سيلتقي رمزه بالشعاع.</string>
+    <string name="hint_several">أدِر %1$s %2$s: سيحاذي أيضًا ما يجرّه معه.</string>
+    <string name="hint_sets_up">ابدأ بـ%1$s، %2$s: إنه يجرّ أقراصًا أخرى، فاضبطه أولًا.</string>
+    <string name="hint_free">عدّل %1$s مجددًا، %2$s: القرص نفسه يبقى الحركة نفسها.</string>
+    <string name="hint_none">لا نصيحة هنا.</string>
+    <string name="dead_end">لم يعد في النابض ما يكفي من اللفّات لفتح الخزنة. تراجع عن حركة!</string>
+    <string name="blocked_stuck">هذا القرص عالق: لا تديره إلا وصلة.</string>
+    <string name="blocked_moves">نفدت الحركات: وحده آخر قرص أدرته ما زال يتحرك.</string>
+    <string name="moves_last">بقيت حركة واحدة قبل أن يستسلم النابض!</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_reverse">الوصلات المتقاطعة التي تدير بالعكس</string>
+    <string name="feature_stuck">الأقراص العالقة بلا مقبض</string>
+    <string name="feature_two_rays">شعاعان يجب محاذاتهما معًا</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، حركةً حركة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">فُتحت الخزنة!</string>
+    <string name="win_title_1">طق، طق!</string>
+    <string name="win_title_2">وُجدت التركيبة!</string>
+    <string name="win_title_3">كل شيء يدور بسلاسة!</string>
+    <string name="win_title_4">يد صانع أقفال!</string>
+    <string name="win_title_5">كل شيء متحاذٍ!</string>
+    <string name="win_title_6">الحساب مضبوط!</string>
+    <string name="win_title_7">أحسنت يا باكو!</string>
+    <string name="win_perfect">الحركات: %1$d. العدد المثالي!</string>
+    <string name="win_close">الحركات: %1$d، أكثر من المثالي (%2$d) بحركة واحدة فقط.</string>
+    <string name="win_more">الحركات: %1$d. المثالي %2$d: أعد اللعب لتنال النجوم الثلاث.</string>
+    <string name="win_helped">فُتحت بقليل من المساعدة. الحركات: %1$d.</string>
+    <string name="win_chest_open">فُتح صندوق الكنز! ينضم الختم «%1$s» إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_title">استسلم النابض!</string>
+    <string name="lost_text">الحد الأقصى لحركات هذه الخزنة: %1$d. ابحث عن القرص الذي يجرّ أقراصًا أخرى.</string>
+    <string name="lost_undo">التراجع عن آخر حركة</string>
+    <string name="lost_restart">البدء من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">مرّر إصبعك على قرص لتديره درجةً درجة. لمسة واحدة تقدّمه درجة.</string>
+    <string name="how_2">تُفتح الخزنة حين تُظهر كل الأقراص، تحت كل شعاع ذهبي، رمزَ ذلك الشعاع.</string>
+    <string name="how_3">الوصلة تجرّ قرصًا آخر، وبالعكس إن كانت متقاطعة: تُظهر المعاينة ذلك قبل أن تُفلت. تدوير القرص نفسه مرتين متتاليتين يُحتسب حركة واحدة.</string>
+    <string name="how_4">يسمح النابض بعدد محدود من الحركات. التراجع والتلميح والبدء من جديد مجانية وبلا حدود.</string>
+    <string name="settings_fair">لا إعلانات هنا، ولا مشتريات، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">دفتر صانع الأقفال</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">حصلت على الختم</string>
+    <string name="album_stamp_todo">ختم لم تحصل عليه بعد</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d خزنة مفتوحة ما وراء الطريق.</item>
+        <item quantity="one">وخزنة واحدة مفتوحة ما وراء الطريق.</item>
+        <item quantity="two">وخزنتان مفتوحتان ما وراء الطريق.</item>
+        <item quantity="few">و%1$d خزنات مفتوحة ما وراء الطريق.</item>
+        <item quantity="many">و%1$d خزنةً مفتوحة ما وراء الطريق.</item>
+        <item quantity="other">و%1$d خزنة مفتوحة ما وراء الطريق.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

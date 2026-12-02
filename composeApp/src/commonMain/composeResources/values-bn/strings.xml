@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+    <string name="loading">বাকো সিন্দুক তৈরি করছে…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d আবার শুরু করুন</string>
+    <string name="home_daily_locked">লেভেল %1$d থেকে আজকের সিন্দুক</string>
+    <string name="home_daily_done">আজকের সিন্দুক খোলা হয়েছে</string>
+    <string name="home_daily_pitch">দিনে একটি সিন্দুক, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$dটি লেভেল পরে গুপ্তধনের বাক্স</item>
+        <item quantity="other">%1$dটি লেভেল পরে গুপ্তধনের বাক্স</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">পাড়ার দোকান</string>
+    <string name="stage_1">তাঁতের কারখানা</string>
+    <string name="stage_2">বন্দরের আড়ত</string>
+    <string name="stage_3">বেতার ভবন</string>
+    <string name="stage_4">জেলেদের সমবায়</string>
+    <string name="stage_5">সিন্দুকঘর</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">সূর্য</string>
+    <string name="sym_lune">চাঁদ</string>
+    <string name="sym_cauri">কড়ি</string>
+    <string name="sym_poisson">মাছ</string>
+    <string name="sym_feuille">পাতা</string>
+    <string name="sym_cle">চাবি</string>
+
+    <!-- Disques -->
+    <string name="ring_center">মাঝের চাকতি</string>
+    <string name="ring_middle">চাকতি নং %1$d</string>
+    <string name="ring_outer">বড় চাকতি</string>
+    <string name="ring_label">%1$s, রেখার নিচে %2$s</string>
+    <string name="ring_aligned">সারিবদ্ধ</string>
+    <string name="ring_free">ঘোরাতে হবে</string>
+    <string name="ring_stuck">আটকে গেছে, হাতল নেই</string>
+    <string name="ring_advised">প্রস্তাবিত</string>
+    <string name="ring_turn">এক ঘর ঘোরান</string>
+    <plurals name="notches_right">
+        <item quantity="one">ডান দিকে %1$d ঘর</item>
+        <item quantity="other">ডান দিকে %1$d ঘর</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">বাঁ দিকে %1$d ঘর</item>
+        <item quantity="other">বাঁ দিকে %1$d ঘর</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের সিন্দুক</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">পথের ওপারে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_ideal">%1$d চালে 3 তারা</string>
+    <string name="game_moves">%2$dটির মধ্যে %1$dটি চাল খেলা হয়েছে, আদর্শ %3$d</string>
+    <string name="tool_undo">পূর্বাবস্থা</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_restart">আবার খেলুন</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">আঙুল দিয়ে চাকতি ঘোরান: সূর্যকে সোনালি রেখার নিচে আনুন।</string>
+    <string name="lesson_notches">এক টানে কয়েক ঘর ঘোরানো যায়, দুই দিকেই।</string>
+    <string name="lesson_link">সংযোগ অন্য চাকতিকেও টেনে ঘোরায়: ছাড়ার আগে পূর্বরূপ দেখে নিন।</string>
+    <string name="lesson_undo">ভুল চাল? পূর্বাবস্থায় ফেরানো বিনামূল্যে, গোনা হয় না।</string>
+    <string name="hint_aligns">%1$s %2$s ঘোরান: এর চিহ্ন রেখার সঙ্গে মিলবে।</string>
+    <string name="hint_several">%1$s %2$s ঘোরান: যেগুলো এর সঙ্গে ঘোরে, সেগুলোও সারিতে আসবে।</string>
+    <string name="hint_sets_up">আগে %1$s %2$s ঘোরান: এটি অন্য চাকতিও ঘোরায়, তাই আগে এটি ঠিক করুন।</string>
+    <string name="hint_free">আবার %1$s %2$s ঘোরান: একই চাকতি মানে একই চাল।</string>
+    <string name="hint_none">এখানে বলার মতো কিছু নেই।</string>
+    <string name="dead_end">স্প্রিংয়ে খোলার মতো যথেষ্ট পাক আর নেই। একটি চাল ফিরিয়ে নিন!</string>
+    <string name="blocked_stuck">এই চাকতি আটকে গেছে: শুধু একটি সংযোগই একে ঘোরাতে পারে।</string>
+    <string name="blocked_moves">চাল শেষ: শুধু শেষ ঘোরানো চাকতিটি এখনো নড়তে পারে।</string>
+    <string name="moves_last">স্প্রিং হাল ছাড়ার আগে আর মাত্র একটি চাল!</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_reverse">আড়াআড়ি সংযোগ, যা উল্টো দিকে ঘোরায়</string>
+    <string name="feature_stuck">আটকে যাওয়া চাকতি, হাতল ছাড়া</string>
+    <string name="feature_two_rays">একসঙ্গে দুটি রেখা মেলাতে হবে</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার খেলা সংরক্ষিত, চাল ধরে ধরে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">প্রধান পাতা</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">সিন্দুক খুলেছে!</string>
+    <string name="win_title_1">খট-খট!</string>
+    <string name="win_title_2">সংকেত মিলে গেছে!</string>
+    <string name="win_title_3">দিব্যি ঘুরছে!</string>
+    <string name="win_title_4">তালাওয়ালার হাত!</string>
+    <string name="win_title_5">সব সারিবদ্ধ!</string>
+    <string name="win_title_6">হিসাব মিলে গেছে!</string>
+    <string name="win_title_7">সাবাশ, বাকো!</string>
+    <string name="win_perfect">চাল: %1$d। একেবারে আদর্শ!</string>
+    <string name="win_close">চাল: %1$d, আদর্শ (%2$d) থেকে মাত্র একটি বেশি।</string>
+    <string name="win_more">চাল: %1$d। আদর্শ হলো %2$d: তিন তারার জন্য আবার খেলুন।</string>
+    <string name="win_helped">একটু সাহায্য নিয়ে খোলা হলো। চাল: %1$d।</string>
+    <string name="win_chest_open">গুপ্তধনের বাক্স খুলেছে! “%1$s” সিল আপনার খাতায় যুক্ত হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে যান</string>
+
+    <!-- Échec -->
+    <string name="lost_title">স্প্রিং হাল ছেড়ে দিয়েছে!</string>
+    <string name="lost_text">এই সিন্দুক খোলে বড়জোর %1$dটি চালে। এমন চাকতি খুঁজুন যা অন্যদেরও ঘোরায়।</string>
+    <string name="lost_undo">শেষ চাল ফিরিয়ে নিন</string>
+    <string name="lost_restart">আবার শুরু করুন</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">চাকতির ওপর আঙুল টেনে ঘর ধরে ধরে ঘোরান। একবার ছুঁলে এক ঘর এগোয়।</string>
+    <string name="how_2">প্রতিটি সোনালি রেখার নিচে সব চাকতি যখন তার চিহ্ন দেখায়, তখন সিন্দুক খোলে।</string>
+    <string name="how_3">সংযোগ অন্য চাকতিকেও ঘোরায়, আড়াআড়ি হলে উল্টো দিকে: ছাড়ার আগেই পূর্বরূপে তা দেখা যায়। একই চাকতি পরপর দুবার ঘোরালে একটি চালই গোনা হয়।</string>
+    <string name="how_4">স্প্রিং সীমিত সংখ্যক চাল দেয়। পূর্বাবস্থা, সংকেত আর আবার শুরু বিনামূল্যে ও সীমাহীন।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন, কেনাকাটা, লাইফ, অপেক্ষা বা অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">তালাওয়ালার খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল জিততে বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারাবাহিকতা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারাবাহিকতা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর পথের ওপারে %1$dটি সিন্দুক খোলা হয়েছে।</item>
+        <item quantity="other">আর পথের ওপারে %1$dটি সিন্দুক খোলা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+    <string name="loading">Bako sedang menyiapkan brankas…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Brankas hari ini mulai level %1$d</string>
+    <string name="home_daily_done">Brankas hari ini terbuka</string>
+    <string name="home_daily_pitch">Satu brankas sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti harta dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Warung Sebelah</string>
+    <string name="stage_1">Bengkel Tenun</string>
+    <string name="stage_2">Kantor Dagang Pelabuhan</string>
+    <string name="stage_3">Gedung Radio</string>
+    <string name="stage_4">Koperasi Nelayan</string>
+    <string name="stage_5">Ruang Brankas</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">matahari</string>
+    <string name="sym_lune">bulan</string>
+    <string name="sym_cauri">kauri</string>
+    <string name="sym_poisson">ikan</string>
+    <string name="sym_feuille">daun</string>
+    <string name="sym_cle">kunci</string>
+
+    <!-- Disques -->
+    <string name="ring_center">cakram tengah</string>
+    <string name="ring_middle">cakram nomor %1$d</string>
+    <string name="ring_outer">cakram besar</string>
+    <string name="ring_label">%1$s, %2$s di bawah sinar</string>
+    <string name="ring_aligned">sejajar</string>
+    <string name="ring_free">bisa diputar</string>
+    <string name="ring_stuck">macet, tanpa pegangan</string>
+    <string name="ring_advised">disarankan</string>
+    <string name="ring_turn">Putar satu takik</string>
+    <plurals name="notches_right">
+        <item quantity="other">%1$d takik ke kanan</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="other">%1$d takik ke kiri</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Brankas hari ini</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di luar rute</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_ideal">3 bintang dalam %1$d</string>
+    <string name="game_moves">%1$d dari %2$d langkah yang diizinkan, ideal %3$d</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Main lagi</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">Putar cakram dengan jarimu: bawa matahari ke bawah sinar emas.</string>
+    <string name="lesson_notches">Satu gerakan bisa memutar beberapa takik, ke dua arah.</string>
+    <string name="lesson_link">Tautan ikut memutar cakram lain: lihat pratinjaunya sebelum melepas.</string>
+    <string name="lesson_undo">Salah langkah? Urungkan itu gratis dan tidak dihitung.</string>
+    <string name="hint_aligns">Putar %1$s %2$s: simbolnya bertemu sinar.</string>
+    <string name="hint_several">Putar %1$s %2$s: yang ikut terputar juga jadi sejajar.</string>
+    <string name="hint_sets_up">Mulai dari %1$s, %2$s: cakram ini ikut memutar cakram lain, atur dulu.</string>
+    <string name="hint_free">Sentuh lagi %1$s, %2$s: cakram yang sama tetap dihitung satu langkah.</string>
+    <string name="hint_none">Tak ada saran di sini.</string>
+    <string name="dead_end">Pegasnya tak punya cukup putaran lagi untuk membuka. Urungkan satu langkah!</string>
+    <string name="blocked_stuck">Cakram ini macet: hanya tautan yang bisa memutarnya.</string>
+    <string name="blocked_moves">Langkah habis: hanya cakram yang terakhir diputar yang masih bisa bergerak.</string>
+    <string name="moves_last">Tinggal satu langkah sebelum pegasnya menyerah!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_reverse">tautan silang, yang berputar terbalik</string>
+    <string name="feature_stuck">cakram macet, tanpa pegangan</string>
+    <string name="feature_two_rays">dua sinar yang harus disejajarkan sekaligus</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, langkah demi langkah.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Brankas terbuka!</string>
+    <string name="win_title_1">Klik, klak!</string>
+    <string name="win_title_2">Kombinasi terpecahkan!</string>
+    <string name="win_title_3">Lancar berputar!</string>
+    <string name="win_title_4">Tangan tukang kunci!</string>
+    <string name="win_title_5">Semua sejajar!</string>
+    <string name="win_title_6">Pas sekali!</string>
+    <string name="win_title_7">Salut, Bako!</string>
+    <string name="win_perfect">Dalam %1$d langkah: jumlah yang ideal!</string>
+    <string name="win_close">Dalam %1$d langkah, hanya satu dari ideal (%2$d).</string>
+    <string name="win_more">Dalam %1$d langkah. Idealnya %2$d: main lagi untuk tiga bintang.</string>
+    <string name="win_helped">Terbuka dalam %1$d langkah, dengan sedikit bantuan.</string>
+    <string name="win_chest_open">Peti harta terbuka! Segel “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Pegasnya sudah habis!</string>
+    <string name="lost_text">Brankas ini terbuka dalam paling banyak %1$d langkah. Cari cakram yang ikut memutar cakram lain.</string>
+    <string name="lost_undo">Urungkan langkah terakhir</string>
+    <string name="lost_restart">Mulai lagi</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Geser jarimu di atas cakram untuk memutarnya, takik demi takik. Satu sentuhan memajukannya satu takik.</string>
+    <string name="how_2">Brankas terbuka saat, di bawah setiap sinar emas, semua cakram menunjukkan simbolnya.</string>
+    <string name="how_3">Tautan ikut memutar cakram lain, terbalik jika tautannya silang: pratinjau menunjukkannya sebelum kamu melepas. Memutar cakram yang sama dua kali berturut-turut hanya dihitung satu langkah.</string>
+    <string name="how_4">Pegas hanya memberi jumlah langkah terbatas. Urungkan, petunjuk, dan mulai lagi gratis tanpa batas.</string>
+    <string name="settings_fair">Di sini tidak ada iklan, pembelian, nyawa, menunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Ketuk sekali lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Buku Catatan Tukang Kunci</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Segel didapat</string>
+    <string name="album_stamp_todo">Segel yang belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d brankas dibuka di luar rute.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

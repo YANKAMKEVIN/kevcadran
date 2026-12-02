@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+    <string name="loading">باکو تجوری تیار کر رہا ہے…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_daily_locked">آج کی تجوری لیول %1$d سے</string>
+    <string name="home_daily_done">آج کی تجوری کھل گئی</string>
+    <string name="home_daily_pitch">روز ایک تجوری، سب کے لیے ایک جیسی</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد خزانے کا صندوق</item>
+        <item quantity="other">%1$d لیول بعد خزانے کا صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">محلے کی دکان</string>
+    <string name="stage_1">بُنائی کی کارگاہ</string>
+    <string name="stage_2">بندرگاہ کی کوٹھی</string>
+    <string name="stage_3">ریڈیو ہاؤس</string>
+    <string name="stage_4">ماہی گیروں کی انجمن</string>
+    <string name="stage_5">تجوریوں کا کمرہ</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">سورج</string>
+    <string name="sym_lune">چاند</string>
+    <string name="sym_cauri">کوڑی</string>
+    <string name="sym_poisson">مچھلی</string>
+    <string name="sym_feuille">پتا</string>
+    <string name="sym_cle">چابی</string>
+
+    <!-- Disques -->
+    <string name="ring_center">درمیانی چرخی</string>
+    <string name="ring_middle">چرخی نمبر %1$d</string>
+    <string name="ring_outer">بڑی چرخی</string>
+    <string name="ring_label">%1$s، کرن کے نیچے %2$s</string>
+    <string name="ring_aligned">سیدھ میں</string>
+    <string name="ring_free">گھمانی ہے</string>
+    <string name="ring_stuck">جام، بغیر دستے کے</string>
+    <string name="ring_advised">تجویز کردہ</string>
+    <string name="ring_turn">ایک درجہ گھمائیں</string>
+    <plurals name="notches_right">
+        <item quantity="one">دائیں طرف %1$d درجہ</item>
+        <item quantity="other">دائیں طرف %1$d درجے</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">بائیں طرف %1$d درجہ</item>
+        <item quantity="other">بائیں طرف %1$d درجے</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کی تجوری</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">راستے کے اُس پار</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_ideal">%1$d چالوں میں 3 ستارے</string>
+    <string name="game_moves">%2$d میں سے %1$d چالیں چلیں، مثالی %3$d</string>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">دوبارہ کھیلیں</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">انگلی سے چرخی گھمائیں: سورج کو سنہری کرن کے نیچے لائیں۔</string>
+    <string name="lesson_notches">ایک ہی اشارے میں کئی درجے گھوم سکتے ہیں، دونوں سمتوں میں۔</string>
+    <string name="lesson_link">کڑی دوسری چرخی کو بھی ساتھ گھماتی ہے: چھوڑنے سے پہلے جھلک دیکھ لیں۔</string>
+    <string name="lesson_undo">غلط قدم؟ واپس لینا مفت ہے اور گنا نہیں جاتا۔</string>
+    <string name="hint_aligns">%1$s کو %2$s گھمائیں: اس کا نشان کرن سے مل جائے گا۔</string>
+    <string name="hint_several">%1$s کو %2$s گھمائیں: جنہیں یہ ساتھ گھماتی ہے، وہ بھی سیدھ میں آ جائیں گی۔</string>
+    <string name="hint_sets_up">پہلے %1$s کو %2$s گھمائیں: یہ دوسری چرخیوں کو ساتھ گھماتی ہے، اس لیے اسے پہلے ٹھیک کریں۔</string>
+    <string name="hint_free">%1$s کو پھر سے %2$s گھمائیں: وہی چرخی، وہی چال۔</string>
+    <string name="hint_none">یہاں بتانے کو کچھ نہیں۔</string>
+    <string name="dead_end">اسپرنگ میں کھولنے لائق چکر نہیں بچے۔ ایک چال واپس لیں!</string>
+    <string name="blocked_stuck">یہ چرخی جام ہے: اسے صرف کوئی کڑی گھما سکتی ہے۔</string>
+    <string name="blocked_moves">چالیں ختم: اب صرف آخری گھمائی گئی چرخی ہل سکتی ہے۔</string>
+    <string name="moves_last">اسپرنگ کے جواب دینے سے پہلے بس ایک چال باقی!</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_reverse">کراس کڑیاں، جو اُلٹا گھماتی ہیں</string>
+    <string name="feature_stuck">جام چرخیاں، بغیر دستے کے</string>
+    <string name="feature_two_rays">ایک ساتھ دو کرنیں سیدھ میں لانی ہیں</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">آپ کا کھیل محفوظ ہے، چال بہ چال۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">نئے سرے سے شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">تجوری کھل گئی!</string>
+    <string name="win_title_1">کھٹ کھٹ!</string>
+    <string name="win_title_2">کوڈ مل گیا!</string>
+    <string name="win_title_3">سب گھڑی کی طرح چل رہا ہے!</string>
+    <string name="win_title_4">تالہ ساز کا ہنر!</string>
+    <string name="win_title_5">سب سیدھ میں!</string>
+    <string name="win_title_6">حساب برابر!</string>
+    <string name="win_title_7">واہ، باکو!</string>
+    <string name="win_perfect">چالیں: %1$d۔ بالکل مثالی!</string>
+    <string name="win_close">چالیں: %1$d، مثالی (%2$d) سے بس ایک زیادہ۔</string>
+    <string name="win_more">چالیں: %1$d۔ مثالی %2$d ہے: تینوں ستاروں کے لیے پھر کھیلیں۔</string>
+    <string name="win_helped">تھوڑی مدد کے ساتھ کھلی۔ چالیں: %1$d۔</string>
+    <string name="win_chest_open">خزانے کا صندوق کھل گیا! مہر “%1$s” آپ کی کاپی میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Échec -->
+    <string name="lost_title">اسپرنگ نے جواب دے دیا!</string>
+    <string name="lost_text">یہ تجوری زیادہ سے زیادہ %1$d چالوں میں کھلتی ہے۔ وہ چرخی ڈھونڈیں جو دوسروں کو ساتھ گھماتی ہے۔</string>
+    <string name="lost_undo">پچھلی چال واپس لیں</string>
+    <string name="lost_restart">دوبارہ شروع کریں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">چرخی پر انگلی پھیر کر اسے درجہ بہ درجہ گھمائیں۔ ایک بار چھونے سے وہ ایک درجہ آگے بڑھتی ہے۔</string>
+    <string name="how_2">تجوری تب کھلتی ہے جب ہر سنہری کرن کے نیچے ساری چرخیاں اس کا نشان دکھائیں۔</string>
+    <string name="how_3">کڑی دوسری چرخی کو ساتھ گھماتی ہے، کراس ہو تو اُلٹا: چھوڑنے سے پہلے جھلک یہ دکھا دیتی ہے۔ ایک ہی چرخی کو لگاتار دو بار گھمانا ایک ہی چال گنا جاتا ہے۔</string>
+    <string name="how_4">اسپرنگ محدود چالیں ہی دیتا ہے۔ واپس لینا، اشارہ اور دوبارہ شروع کرنا مفت اور لامحدود ہیں۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ زندگیاں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">تالہ ساز کی کاپی</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">بہترین سلسلہ: %1$d دن</item>
+        <item quantity="other">بہترین سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور راستے کے اُس پار %1$d تجوری کھولی۔</item>
+        <item quantity="other">اور راستے کے اُس پار %1$d تجوریاں کھولیں۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

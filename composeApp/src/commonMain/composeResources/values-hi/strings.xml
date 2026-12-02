@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+    <string name="loading">बाको तिजोरी तैयार कर रहा है…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज की तिजोरी स्तर %1$d से</string>
+    <string name="home_daily_done">आज की तिजोरी खुल गई</string>
+    <string name="home_daily_pitch">रोज़ एक तिजोरी, सबके लिए एक जैसी</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d तारा</item>
+        <item quantity="other">%1$d तारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d स्तर बाद ख़ज़ाने का संदूक</item>
+        <item quantity="other">%1$d स्तर बाद ख़ज़ाने का संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">मोहल्ले की दुकान</string>
+    <string name="stage_1">बुनाई की कार्यशाला</string>
+    <string name="stage_2">बंदरगाह की कोठी</string>
+    <string name="stage_3">रेडियो भवन</string>
+    <string name="stage_4">मछुआरों की सहकारी समिति</string>
+    <string name="stage_5">तिजोरियों का कमरा</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">सूरज</string>
+    <string name="sym_lune">चाँद</string>
+    <string name="sym_cauri">कौड़ी</string>
+    <string name="sym_poisson">मछली</string>
+    <string name="sym_feuille">पत्ता</string>
+    <string name="sym_cle">चाबी</string>
+
+    <!-- Disques -->
+    <string name="ring_center">बीच की चकरी</string>
+    <string name="ring_middle">चकरी नं. %1$d</string>
+    <string name="ring_outer">बड़ी चकरी</string>
+    <string name="ring_label">%1$s, किरण के नीचे %2$s</string>
+    <string name="ring_aligned">सीध में</string>
+    <string name="ring_free">घुमानी है</string>
+    <string name="ring_stuck">जाम, बिना हत्थे की</string>
+    <string name="ring_advised">सुझाई गई</string>
+    <string name="ring_turn">एक खाँचा घुमाएँ</string>
+    <plurals name="notches_right">
+        <item quantity="one">दाईं ओर %1$d खाँचा</item>
+        <item quantity="other">दाईं ओर %1$d खाँचे</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">बाईं ओर %1$d खाँचा</item>
+        <item quantity="other">बाईं ओर %1$d खाँचे</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">स्तर %1$d</string>
+    <string name="game_daily">आज की तिजोरी</string>
+    <string name="game_hard">कठिन स्तर</string>
+    <string name="game_beyond">रास्ते के उस पार</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_ideal">%1$d चालों में 3 तारे</string>
+    <string name="game_moves">%2$d में से %1$d चालें चलीं, आदर्श %3$d</string>
+    <string name="tool_undo">पूर्ववत</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर खेलें</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">उँगली से चकरी घुमाएँ: सूरज को सुनहरी किरण के नीचे लाएँ।</string>
+    <string name="lesson_notches">एक ही इशारे में कई खाँचे घूम सकते हैं, दोनों दिशाओं में।</string>
+    <string name="lesson_link">कड़ी दूसरी चकरी को भी साथ घुमाती है: छोड़ने से पहले झलक देख लें।</string>
+    <string name="lesson_undo">गलत कदम? पूर्ववत करना मुफ़्त है और गिना नहीं जाता।</string>
+    <string name="hint_aligns">%1$s को %2$s घुमाएँ: उसका निशान किरण से मिल जाएगा।</string>
+    <string name="hint_several">%1$s को %2$s घुमाएँ: जिन्हें यह साथ घुमाती है, वे भी सीध में आ जाएँगी।</string>
+    <string name="hint_sets_up">पहले %1$s को %2$s घुमाएँ: यह दूसरी चकरियों को साथ घुमाती है, इसलिए इसे पहले ठीक करें।</string>
+    <string name="hint_free">%1$s को फिर से %2$s घुमाएँ: वही चकरी, वही चाल।</string>
+    <string name="hint_none">यहाँ सुझाने को कुछ नहीं।</string>
+    <string name="dead_end">स्प्रिंग में खोलने लायक चक्कर नहीं बचे। एक चाल पूर्ववत करें!</string>
+    <string name="blocked_stuck">यह चकरी जाम है: इसे सिर्फ़ कोई कड़ी घुमा सकती है।</string>
+    <string name="blocked_moves">चालें खत्म: अब सिर्फ़ आख़िरी घुमाई गई चकरी हिल सकती है।</string>
+    <string name="moves_last">स्प्रिंग जवाब देने से पहले बस एक चाल बाकी!</string>
+    <string name="upcoming">स्तर %1$d: %2$s</string>
+    <string name="feature_reverse">क्रॉस कड़ियाँ, जो उलटी घुमाती हैं</string>
+    <string name="feature_stuck">जाम चकरियाँ, बिना हत्थे की</string>
+    <string name="feature_two_rays">एक साथ दो किरणें सीध में लानी हैं</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">आपका खेल सहेजा गया है, चाल-दर-चाल।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">मुख्य पृष्ठ</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">तिजोरी खुल गई!</string>
+    <string name="win_title_1">खट-खट!</string>
+    <string name="win_title_2">कोड मिल गया!</string>
+    <string name="win_title_3">सब घड़ी की तरह चल रहा है!</string>
+    <string name="win_title_4">तालेवाले का हुनर!</string>
+    <string name="win_title_5">सब सीध में!</string>
+    <string name="win_title_6">हिसाब बराबर!</string>
+    <string name="win_title_7">वाह, बाको!</string>
+    <string name="win_perfect">चालें: %1$d। बिल्कुल आदर्श!</string>
+    <string name="win_close">चालें: %1$d, आदर्श (%2$d) से बस एक ज़्यादा।</string>
+    <string name="win_more">चालें: %1$d। आदर्श %2$d है: तीनों तारों के लिए फिर खेलें।</string>
+    <string name="win_helped">थोड़ी मदद के साथ खुली। चालें: %1$d।</string>
+    <string name="win_chest_open">ख़ज़ाने का संदूक खुल गया! मुहर “%1$s” आपकी कॉपी में जुड़ गई।</string>
+    <string name="win_unlock">अगले स्तर में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec -->
+    <string name="lost_title">स्प्रिंग ने जवाब दे दिया!</string>
+    <string name="lost_text">यह तिजोरी ज़्यादा से ज़्यादा %1$d चालों में खुलती है। वह चकरी ढूँढें जो दूसरों को साथ घुमाती है।</string>
+    <string name="lost_undo">पिछली चाल पूर्ववत करें</string>
+    <string name="lost_restart">फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">चकरी पर उँगली फिराकर उसे खाँचा-दर-खाँचा घुमाएँ। एक बार छूने से वह एक खाँचा आगे बढ़ती है।</string>
+    <string name="how_2">तिजोरी तब खुलती है जब हर सुनहरी किरण के नीचे सारी चकरियाँ उसका निशान दिखाएँ।</string>
+    <string name="how_3">कड़ी दूसरी चकरी को साथ घुमाती है, क्रॉस हो तो उलटा: छोड़ने से पहले झलक यह दिखा देती है। एक ही चकरी को लगातार दो बार घुमाना एक ही चाल गिना जाता है।</string>
+    <string name="how_4">स्प्रिंग सीमित चालें ही देता है। पूर्ववत, संकेत और फिर से शुरू करना मुफ़्त और असीमित हैं।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न जीवन, न इंतज़ार, न खाता। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">तालेवाले की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d स्तर</string>
+    <string name="album_locked">स्तर %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिली</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और रास्ते के उस पार %1$d तिजोरी खोली।</item>
+        <item quantity="other">और रास्ते के उस पार %1$d तिजोरियाँ खोलीं।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>
