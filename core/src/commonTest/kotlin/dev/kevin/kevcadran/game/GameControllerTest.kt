@@ -409,7 +409,9 @@ class GameControllerTest {
             assertEquals(listOf("turn"), feedback.log)
             val scene = checkNotNull(c.state.value.scene)
             assertTrue(scene.animating(currentTime))
-            advanceTimeBy(scene.settleAt - currentTime - 1)
+            advanceTimeBy(scene.settleAt - currentTime)
+            // Animations finies : la grille résolue reste seule à l'écran un moment.
+            advanceTimeBy(Timing().solvedHoldMs - 1)
             assertEquals(Overlay.None, c.state.value.overlay)
             assertEquals(listOf("turn", "align0", "open"), feedback.log)
             advanceTimeBy(2)
