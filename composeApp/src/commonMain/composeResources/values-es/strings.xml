@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Atrás</string>
+    <string name="loading">Bako está preparando la caja fuerte…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Continuar el nivel %1$d</string>
+    <string name="home_daily_locked">Caja fuerte del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Caja fuerte del día abierta</string>
+    <string name="home_daily_pitch">Una caja fuerte al día, la misma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre del tesoro en %1$d nivel</item>
+        <item quantity="other">Cofre del tesoro en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">La tienda del barrio</string>
+    <string name="stage_1">El taller de tejido</string>
+    <string name="stage_2">La lonja del puerto</string>
+    <string name="stage_3">La casa de la radio</string>
+    <string name="stage_4">La cooperativa de pescadores</string>
+    <string name="stage_5">La cámara acorazada</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">sol</string>
+    <string name="sym_lune">luna</string>
+    <string name="sym_cauri">cauri</string>
+    <string name="sym_poisson">pez</string>
+    <string name="sym_feuille">hoja</string>
+    <string name="sym_cle">llave</string>
+
+    <!-- Disques -->
+    <string name="ring_center">el disco central</string>
+    <string name="ring_middle">el disco n.º %1$d</string>
+    <string name="ring_outer">el disco grande</string>
+    <string name="ring_label">%1$s, %2$s bajo el rayo</string>
+    <string name="ring_aligned">alineado</string>
+    <string name="ring_free">por girar</string>
+    <string name="ring_stuck">atascado, sin asa</string>
+    <string name="ring_advised">recomendado</string>
+    <string name="ring_turn">Girar una muesca</string>
+    <plurals name="notches_right">
+        <item quantity="one">%1$d muesca a la derecha</item>
+        <item quantity="other">%1$d muescas a la derecha</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">%1$d muesca a la izquierda</item>
+        <item quantity="other">%1$d muescas a la izquierda</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Caja fuerte del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Más allá del camino</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_ideal">3 estrellas en %1$d</string>
+    <string name="game_moves">%1$d movimientos de %2$d permitidos, ideal %3$d</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Repetir</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">Gira el disco con el dedo: lleva el sol bajo el rayo dorado.</string>
+    <string name="lesson_notches">Un gesto puede girar varias muescas, en ambos sentidos.</string>
+    <string name="lesson_link">Un enlace arrastra el otro disco: mira la vista previa antes de soltar.</string>
+    <string name="lesson_undo">¿Un paso en falso? Deshacer es gratis y no cuenta.</string>
+    <string name="hint_aligns">Gira %1$s %2$s: su símbolo llega al rayo.</string>
+    <string name="hint_several">Gira %1$s %2$s: también alinea lo que arrastra.</string>
+    <string name="hint_sets_up">Empieza por %1$s, %2$s: arrastra otros discos, ajústalo primero.</string>
+    <string name="hint_free">Retoca %1$s, %2$s: el mismo disco sigue siendo el mismo movimiento.</string>
+    <string name="hint_none">Nada que sugerir aquí.</string>
+    <string name="dead_end">Al resorte no le quedan vueltas suficientes para abrir. ¡Deshaz un movimiento!</string>
+    <string name="blocked_stuck">Este disco está atascado: solo un enlace puede hacerlo girar.</string>
+    <string name="blocked_moves">No quedan movimientos: solo el último disco girado puede moverse aún.</string>
+    <string name="moves_last">¡Solo un movimiento más antes de que ceda el resorte!</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_reverse">los enlaces cruzados, que giran al revés</string>
+    <string name="feature_stuck">los discos atascados, sin asa</string>
+    <string name="feature_two_rays">dos rayos que alinear a la vez</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida está guardada, movimiento a movimiento.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Caja abierta!</string>
+    <string name="win_title_1">¡Clic, clac!</string>
+    <string name="win_title_2">¡Combinación descubierta!</string>
+    <string name="win_title_3">¡Va sobre ruedas!</string>
+    <string name="win_title_4">¡Manos de cerrajero!</string>
+    <string name="win_title_5">¡Todo se alinea!</string>
+    <string name="win_title_6">¡Las cuentas salen!</string>
+    <string name="win_title_7">¡Chapó, Bako!</string>
+    <string name="win_perfect">Movimientos: %1$d. ¡El número ideal!</string>
+    <string name="win_close">Movimientos: %1$d, a uno solo del ideal (%2$d).</string>
+    <string name="win_more">Movimientos: %1$d. El ideal es %2$d: vuelve a jugar para las tres estrellas.</string>
+    <string name="win_helped">Abierta en %1$d movimientos, con una ayudita.</string>
+    <string name="win_chest_open">¡Cofre del tesoro abierto! El sello «%1$s» se une a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">¡El resorte ya no da más!</string>
+    <string name="lost_text">Esta caja se abre en %1$d movimientos como máximo. Busca el disco que arrastra a otros.</string>
+    <string name="lost_undo">Deshacer el último movimiento</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Desliza el dedo sobre un disco para girarlo, muesca a muesca. Un simple toque lo avanza una muesca.</string>
+    <string name="how_2">La caja se abre cuando, bajo cada rayo dorado, todos los discos muestran su símbolo.</string>
+    <string name="how_3">Un enlace arrastra otro disco, al revés si está cruzado: la vista previa lo muestra antes de que sueltes. Girar dos veces seguidas el mismo disco cuenta como un solo movimiento.</string>
+    <string name="how_4">El resorte permite un número limitado de movimientos. Deshacer, las pistas y volver a empezar son gratis y sin límite.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo se juega sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Cuaderno del cerrajero</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d caja abierta más allá del camino.</item>
+        <item quantity="other">Y %1$d cajas abiertas más allá del camino.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

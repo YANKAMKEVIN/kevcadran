@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+    <string name="loading">O Bako está a preparar o cofre…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_daily_locked">Cofre do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Cofre do dia aberto</string>
+    <string name="home_daily_pitch">Um cofre por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú do tesouro em %1$d nível</item>
+        <item quantity="other">Baú do tesouro em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">A loja do bairro</string>
+    <string name="stage_1">A oficina de tecelagem</string>
+    <string name="stage_2">O entreposto do porto</string>
+    <string name="stage_3">A casa da rádio</string>
+    <string name="stage_4">A cooperativa dos pescadores</string>
+    <string name="stage_5">A casa-forte</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">sol</string>
+    <string name="sym_lune">lua</string>
+    <string name="sym_cauri">búzio</string>
+    <string name="sym_poisson">peixe</string>
+    <string name="sym_feuille">folha</string>
+    <string name="sym_cle">chave</string>
+
+    <!-- Disques -->
+    <string name="ring_center">o disco central</string>
+    <string name="ring_middle">o disco n.º %1$d</string>
+    <string name="ring_outer">o disco grande</string>
+    <string name="ring_label">%1$s, %2$s sob o raio</string>
+    <string name="ring_aligned">alinhado</string>
+    <string name="ring_free">por rodar</string>
+    <string name="ring_stuck">emperrado, sem pega</string>
+    <string name="ring_advised">recomendado</string>
+    <string name="ring_turn">Rodar um entalhe</string>
+    <plurals name="notches_right">
+        <item quantity="one">%1$d entalhe para a direita</item>
+        <item quantity="other">%1$d entalhes para a direita</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">%1$d entalhe para a esquerda</item>
+        <item quantity="other">%1$d entalhes para a esquerda</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Cofre do dia</string>
+    <string name="game_hard">Nível difícil</string>
+    <string name="game_beyond">Para lá da estrada</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_ideal">3 estrelas em %1$d</string>
+    <string name="game_moves">%1$d jogadas de %2$d permitidas, ideal %3$d</string>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Jogar de novo</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">Roda o disco com o dedo: leva o sol para baixo do raio dourado.</string>
+    <string name="lesson_notches">Um gesto pode rodar vários entalhes, nos dois sentidos.</string>
+    <string name="lesson_link">Uma ligação arrasta o outro disco: vê a pré-visualização antes de largar.</string>
+    <string name="lesson_undo">Um passo em falso? Desfazer é grátis e não conta.</string>
+    <string name="hint_aligns">Roda %1$s %2$s: o seu símbolo chega ao raio.</string>
+    <string name="hint_several">Roda %1$s %2$s: também alinha o que arrasta.</string>
+    <string name="hint_sets_up">Primeiro, roda %1$s %2$s: arrasta outros discos, acerta-o antes.</string>
+    <string name="hint_free">Ajusta de novo %1$s, %2$s: o mesmo disco continua a ser a mesma jogada.</string>
+    <string name="hint_none">Nada a sugerir aqui.</string>
+    <string name="dead_end">A mola já não tem voltas suficientes para abrir. Desfaz uma jogada!</string>
+    <string name="blocked_stuck">Este disco está emperrado: só uma ligação o pode fazer rodar.</string>
+    <string name="blocked_moves">Sem jogadas: só o último disco rodado ainda pode mexer.</string>
+    <string name="moves_last">Só mais uma jogada antes de a mola ceder!</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_reverse">as ligações cruzadas, que rodam ao contrário</string>
+    <string name="feature_stuck">os discos emperrados, sem pega</string>
+    <string name="feature_two_rays">dois raios para alinhar ao mesmo tempo</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">A tua partida está guardada, jogada a jogada.</string>
+    <string name="pause_resume">Retomar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Cofre aberto!</string>
+    <string name="win_title_1">Clic, clac!</string>
+    <string name="win_title_2">Combinação descoberta!</string>
+    <string name="win_title_3">Tudo a rodar na perfeição!</string>
+    <string name="win_title_4">Mãos de serralheiro!</string>
+    <string name="win_title_5">Tudo alinhado!</string>
+    <string name="win_title_6">As contas batem certo!</string>
+    <string name="win_title_7">Chapéu, Bako!</string>
+    <string name="win_perfect">Jogadas: %1$d. O número ideal!</string>
+    <string name="win_close">Jogadas: %1$d, a uma só do ideal (%2$d).</string>
+    <string name="win_more">Jogadas: %1$d. O ideal é %2$d: joga outra vez para as três estrelas.</string>
+    <string name="win_helped">Aberto em %1$d jogadas, com uma ajudinha.</string>
+    <string name="win_chest_open">Baú do tesouro aberto! O selo «%1$s» junta-se ao teu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">A mola chegou ao fim!</string>
+    <string name="lost_text">Este cofre abre-se em %1$d jogadas no máximo. Procura o disco que arrasta outros.</string>
+    <string name="lost_undo">Desfazer a última jogada</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Definições</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Desliza o dedo sobre um disco para o rodar, entalhe a entalhe. Um simples toque avança-o um entalhe.</string>
+    <string name="how_2">O cofre abre-se quando, sob cada raio dourado, todos os discos mostram o seu símbolo.</string>
+    <string name="how_3">Uma ligação arrasta outro disco, ao contrário se estiver cruzada: a pré-visualização mostra-o antes de largares. Rodar duas vezes seguidas o mesmo disco conta como uma só jogada.</string>
+    <string name="how_4">A mola permite um número limitado de jogadas. Desfazer, as dicas e recomeçar são grátis e sem limite.</string>
+    <string name="settings_fair">Aqui não há anúncios, compras, vidas, esperas nem conta. Tudo funciona sem ligação.</string>
+    <string name="settings_reset">Apagar o meu progresso</string>
+    <string name="settings_reset_confirm">Toca outra vez para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Caderno do serralheiro</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Selo conquistado</string>
+    <string name="album_stamp_todo">Selo por ganhar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor série: %1$d dia</item>
+        <item quantity="other">melhor série: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d cofre aberto para lá da estrada.</item>
+        <item quantity="other">E %1$d cofres abertos para lá da estrada.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

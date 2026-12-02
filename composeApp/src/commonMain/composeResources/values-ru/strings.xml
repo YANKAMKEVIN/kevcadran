@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="loading">Бако готовит сейф…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Сейф дня — с уровня %1$d</string>
+    <string name="home_daily_done">Сейф дня открыт</string>
+    <string name="home_daily_pitch">Один сейф в день, общий для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук с сокровищами через %1$d уровень</item>
+        <item quantity="few">Сундук с сокровищами через %1$d уровня</item>
+        <item quantity="many">Сундук с сокровищами через %1$d уровней</item>
+        <item quantity="other">Сундук с сокровищами через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">Лавка на углу</string>
+    <string name="stage_1">Ткацкая мастерская</string>
+    <string name="stage_2">Портовая контора</string>
+    <string name="stage_3">Дом радио</string>
+    <string name="stage_4">Рыбацкий кооператив</string>
+    <string name="stage_5">Хранилище</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">солнце</string>
+    <string name="sym_lune">луна</string>
+    <string name="sym_cauri">каури</string>
+    <string name="sym_poisson">рыба</string>
+    <string name="sym_feuille">лист</string>
+    <string name="sym_cle">ключ</string>
+
+    <!-- Disques -->
+    <string name="ring_center">центральный диск</string>
+    <string name="ring_middle">диск № %1$d</string>
+    <string name="ring_outer">большой диск</string>
+    <string name="ring_label">%1$s, под лучом: %2$s</string>
+    <string name="ring_aligned">совмещён</string>
+    <string name="ring_free">можно вращать</string>
+    <string name="ring_stuck">заклинило, нет ручки</string>
+    <string name="ring_advised">совет</string>
+    <string name="ring_turn">Повернуть на одно деление</string>
+    <plurals name="notches_right">
+        <item quantity="one">на %1$d деление вправо</item>
+        <item quantity="few">на %1$d деления вправо</item>
+        <item quantity="many">на %1$d делений вправо</item>
+        <item quantity="other">на %1$d деления вправо</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">на %1$d деление влево</item>
+        <item quantity="few">на %1$d деления влево</item>
+        <item quantity="many">на %1$d делений влево</item>
+        <item quantity="other">на %1$d деления влево</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Сейф дня</string>
+    <string name="game_hard">Сложный уровень</string>
+    <string name="game_beyond">Дальше по дороге</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_ideal">3 звезды: ходов %1$d</string>
+    <string name="game_moves">Ходов сделано: %1$d из %2$d, идеал %3$d</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">Вращай диск пальцем: подведи солнце под золотой луч.</string>
+    <string name="lesson_notches">Одним жестом можно повернуть на несколько делений, в любую сторону.</string>
+    <string name="lesson_link">Связь тянет за собой другой диск: посмотри на превью, прежде чем отпустить.</string>
+    <string name="lesson_undo">Оступился? Отмена бесплатна и не считается.</string>
+    <string name="hint_aligns">Поверни %1$s %2$s: его символ встанет под луч.</string>
+    <string name="hint_several">Поверни %1$s %2$s: он заодно совместит и то, что тянет за собой.</string>
+    <string name="hint_sets_up">Начни так: %1$s — %2$s. Он тянет другие диски, поэтому настрой его первым.</string>
+    <string name="hint_free">Подправь: %1$s — %2$s. Тот же диск — всё тот же ход.</string>
+    <string name="hint_none">Тут нечего подсказать.</string>
+    <string name="dead_end">Пружине не хватит оборотов, чтобы открыть сейф. Отмени ход!</string>
+    <string name="blocked_stuck">Этот диск заклинило: повернуть его можно только через связь.</string>
+    <string name="blocked_moves">Ходов больше нет: двигаться может только последний повёрнутый диск.</string>
+    <string name="moves_last">Остался всего один ход, потом пружина сдастся!</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_reverse">перекрёстные связи, которые вращают в обратную сторону</string>
+    <string name="feature_stuck">заклинившие диски без ручки</string>
+    <string name="feature_two_rays">два луча, которые нужно совместить сразу</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя партия сохранена, ход за ходом.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Сейф открыт!</string>
+    <string name="win_title_1">Щёлк-щёлк!</string>
+    <string name="win_title_2">Шифр разгадан!</string>
+    <string name="win_title_3">Всё идёт как по маслу!</string>
+    <string name="win_title_4">Рука мастера!</string>
+    <string name="win_title_5">Всё совпало!</string>
+    <string name="win_title_6">В самую точку!</string>
+    <string name="win_title_7">Браво, Бако!</string>
+    <string name="win_perfect">Ходов: %1$d. Идеальное число!</string>
+    <string name="win_close">Ходов: %1$d — всего на один больше идеала (%2$d).</string>
+    <string name="win_more">Ходов: %1$d. Идеал — %2$d: сыграй ещё раз ради трёх звёзд.</string>
+    <string name="win_helped">Открыто с небольшой помощью. Ходов: %1$d.</string>
+    <string name="win_chest_open">Сундук открыт! Печать «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Пружина сдалась!</string>
+    <string name="lost_text">Лимит ходов для этого сейфа: %1$d. Ищи диск, который тянет за собой другие.</string>
+    <string name="lost_undo">Отменить последний ход</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Проведи пальцем по диску, чтобы повернуть его деление за делением. Простое касание сдвигает его на одно деление.</string>
+    <string name="how_2">Сейф открывается, когда под каждым золотым лучом все диски показывают его символ.</string>
+    <string name="how_3">Связь тянет за собой другой диск, а если она перекрёстная — в обратную сторону: превью показывает это до того, как ты отпустишь. Два поворота одного диска подряд считаются одним ходом.</string>
+    <string name="how_4">Пружина даёт ограниченное число ходов. Отмена, подсказка и перезапуск бесплатны и без ограничений.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот слесаря</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Печать получена</string>
+    <string name="album_stamp_todo">Печать ещё не получена</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d сейф открыт дальше по дороге.</item>
+        <item quantity="few">И ещё %1$d сейфа открыто дальше по дороге.</item>
+        <item quantity="many">И ещё %1$d сейфов открыто дальше по дороге.</item>
+        <item quantity="other">И ещё %1$d сейфа открыто дальше по дороге.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

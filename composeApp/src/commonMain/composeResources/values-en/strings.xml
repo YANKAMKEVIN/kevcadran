@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="loading">Bako is getting the safe ready…</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Safe of the day from level %1$d</string>
+    <string name="home_daily_done">Safe of the day opened</string>
+    <string name="home_daily_pitch">One safe a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Treasure chest in %1$d level</item>
+        <item quantity="other">Treasure chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">The Corner Shop</string>
+    <string name="stage_1">The Weaving Workshop</string>
+    <string name="stage_2">The Harbour Trading Post</string>
+    <string name="stage_3">The Radio House</string>
+    <string name="stage_4">The Fishermen’s Cooperative</string>
+    <string name="stage_5">The Vault Room</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">sun</string>
+    <string name="sym_lune">moon</string>
+    <string name="sym_cauri">cowrie</string>
+    <string name="sym_poisson">fish</string>
+    <string name="sym_feuille">leaf</string>
+    <string name="sym_cle">key</string>
+
+    <!-- Disques -->
+    <string name="ring_center">the centre dial</string>
+    <string name="ring_middle">dial no. %1$d</string>
+    <string name="ring_outer">the big dial</string>
+    <string name="ring_label">%1$s, %2$s under the ray</string>
+    <string name="ring_aligned">aligned</string>
+    <string name="ring_free">to turn</string>
+    <string name="ring_stuck">jammed, no handle</string>
+    <string name="ring_advised">suggested</string>
+    <string name="ring_turn">Turn one notch</string>
+    <plurals name="notches_right">
+        <item quantity="one">%1$d notch to the right</item>
+        <item quantity="other">%1$d notches to the right</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="one">%1$d notch to the left</item>
+        <item quantity="other">%1$d notches to the left</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Safe of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Beyond the road</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_ideal">3 stars in %1$d</string>
+    <string name="game_moves">%1$d moves played out of %2$d allowed, ideal %3$d</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">Turn the dial with your finger: bring the sun under the golden ray.</string>
+    <string name="lesson_notches">One gesture can turn several notches, either way.</string>
+    <string name="lesson_link">A link drags the other dial along: check the preview before letting go.</string>
+    <string name="lesson_undo">A slip? Undo is free and doesn’t count.</string>
+    <string name="hint_aligns">Turn %1$s %2$s: its symbol meets the ray.</string>
+    <string name="hint_several">Turn %1$s %2$s: it also lines up what it drags along.</string>
+    <string name="hint_sets_up">Start with %1$s, %2$s: it drags other dials along, so set it first.</string>
+    <string name="hint_free">Touch up %1$s, %2$s: the same dial still counts as the same move.</string>
+    <string name="hint_none">Nothing to suggest here.</string>
+    <string name="dead_end">The spring doesn’t have enough turns left to open. Undo a move!</string>
+    <string name="blocked_stuck">This dial is jammed: only a link can turn it.</string>
+    <string name="blocked_moves">No moves left: only the last dial you turned can still move.</string>
+    <string name="moves_last">Just one move left before the spring gives out!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_reverse">crossed links, which turn the other way</string>
+    <string name="feature_stuck">jammed dials, with no handle</string>
+    <string name="feature_two_rays">two rays to line up at once</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, move by move.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Safe opened!</string>
+    <string name="win_title_1">Click, clack!</string>
+    <string name="win_title_2">Combination cracked!</string>
+    <string name="win_title_3">Running like clockwork!</string>
+    <string name="win_title_4">A locksmith’s touch!</string>
+    <string name="win_title_5">Everything lines up!</string>
+    <string name="win_title_6">Spot on!</string>
+    <string name="win_title_7">Hats off, Bako!</string>
+    <string name="win_perfect">Moves: %1$d. The ideal number!</string>
+    <string name="win_close">Moves: %1$d, just one away from the ideal (%2$d).</string>
+    <string name="win_more">Moves: %1$d. The ideal is %2$d: play again for three stars.</string>
+    <string name="win_helped">Opened in %1$d moves, with a little help.</string>
+    <string name="win_chest_open">Treasure chest opened! The “%1$s” seal joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_title">The spring has given out!</string>
+    <string name="lost_text">This safe opens in %1$d moves at most. Look for the dial that drags others along.</string>
+    <string name="lost_undo">Undo the last move</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Slide your finger over a dial to turn it, notch by notch. A simple tap moves it one notch.</string>
+    <string name="how_2">The safe opens when, under each golden ray, every dial shows its symbol.</string>
+    <string name="how_3">A link drags another dial along, the other way if it’s crossed: the preview shows it before you let go. Turning the same dial twice in a row counts as just one move.</string>
+    <string name="how_4">The spring allows a limited number of moves. Undo, hints and restarting are free and unlimited.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Locksmith’s Notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Seal earned</string>
+    <string name="album_stamp_todo">Seal to win</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d safe opened beyond the road.</item>
+        <item quantity="other">And %1$d safes opened beyond the road.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

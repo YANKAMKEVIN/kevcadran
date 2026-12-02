@@ -34,8 +34,10 @@ import dev.kevin.kevcadran.resources.how_2
 import dev.kevin.kevcadran.resources.how_3
 import dev.kevin.kevcadran.resources.how_4
 import dev.kevin.kevcadran.resources.how_title
+import dev.kevin.kevcadran.resources.language_device
 import dev.kevin.kevcadran.resources.settings_fair
 import dev.kevin.kevcadran.resources.settings_haptics
+import dev.kevin.kevcadran.resources.settings_language
 import dev.kevin.kevcadran.resources.settings_music
 import dev.kevin.kevcadran.resources.settings_reset
 import dev.kevin.kevcadran.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevcadran.ui.components.Panel
 import dev.kevin.kevcadran.ui.theme.CoffreColors
 import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = CoffreColors.Action, checkedThumbColor = CoffreColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = CoffreTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), CoffreTheme.type.bodyStrong, CoffreColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = CoffreTheme.type.heading, modifier = Modifier.semantics { heading() })

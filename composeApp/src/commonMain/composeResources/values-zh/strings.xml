@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+    <string name="loading">巴科正在准备保险箱……</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关解锁每日保险箱</string>
+    <string name="home_daily_done">今日保险箱已打开</string>
+    <string name="home_daily_pitch">每天一个保险箱，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Ateliers de la route -->
+    <string name="stage_0">街角小铺</string>
+    <string name="stage_1">织布作坊</string>
+    <string name="stage_2">港口商行</string>
+    <string name="stage_3">广播楼</string>
+    <string name="stage_4">渔民合作社</string>
+    <string name="stage_5">金库</string>
+
+    <!-- Symboles -->
+    <string name="sym_soleil">太阳</string>
+    <string name="sym_lune">月亮</string>
+    <string name="sym_cauri">贝币</string>
+    <string name="sym_poisson">鱼</string>
+    <string name="sym_feuille">叶子</string>
+    <string name="sym_cle">钥匙</string>
+
+    <!-- Disques -->
+    <string name="ring_center">中心转盘</string>
+    <string name="ring_middle">%1$d 号转盘</string>
+    <string name="ring_outer">外圈大转盘</string>
+    <string name="ring_label">%1$s，金线下是%2$s</string>
+    <string name="ring_aligned">已对齐</string>
+    <string name="ring_free">待转动</string>
+    <string name="ring_stuck">卡住了，没有把手</string>
+    <string name="ring_advised">推荐</string>
+    <string name="ring_turn">转一格</string>
+    <plurals name="notches_right">
+        <item quantity="other">向右转 %1$d 格</item>
+    </plurals>
+    <plurals name="notches_left">
+        <item quantity="other">向左转 %1$d 格</item>
+    </plurals>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日保险箱</string>
+    <string name="game_hard">困难关卡</string>
+    <string name="game_beyond">路的尽头之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_ideal">%1$d 步得 3 星</string>
+    <string name="game_moves">已走 %1$d 步，上限 %2$d 步，理想 %3$d 步</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_turn">用手指转动转盘：把太阳转到金线下。</string>
+    <string name="lesson_notches">一个手势可以转好几格，顺逆都行。</string>
+    <string name="lesson_link">连杆会带动另一个转盘：松手前先看预览。</string>
+    <string name="lesson_undo">走错了？撤销免费，而且不计步数。</string>
+    <string name="hint_aligns">把%1$s%2$s：它的符号就会对准金线。</string>
+    <string name="hint_several">把%1$s%2$s：被它带动的转盘也会对齐。</string>
+    <string name="hint_sets_up">先动%1$s，%2$s：它会带动其他转盘，先把它调好。</string>
+    <string name="hint_free">再调一下%1$s，%2$s：同一个转盘仍算同一步。</string>
+    <string name="hint_none">这里没什么可建议的。</string>
+    <string name="dead_end">发条剩下的圈数不够开箱了。撤销一步吧！</string>
+    <string name="blocked_stuck">这个转盘卡住了：只有连杆能带动它。</string>
+    <string name="blocked_moves">步数用完了：只有最后转过的转盘还能动。</string>
+    <string name="moves_last">只剩一步，发条就要松了！</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_reverse">交叉连杆，会反向转动</string>
+    <string name="feature_stuck">卡住的转盘，没有把手</string>
+    <string name="feature_two_rays">同时对齐两条金线</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的进度已保存，一步不落。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">保险箱开了！</string>
+    <string name="win_title_1">咔嗒，咔嗒！</string>
+    <string name="win_title_2">密码破解！</string>
+    <string name="win_title_3">转得真顺！</string>
+    <string name="win_title_4">锁匠的巧手！</string>
+    <string name="win_title_5">全部对齐！</string>
+    <string name="win_title_6">分毫不差！</string>
+    <string name="win_title_7">巴科，佩服！</string>
+    <string name="win_perfect">用了 %1$d 步：理想步数！</string>
+    <string name="win_close">用了 %1$d 步，离理想（%2$d 步）只差一步。</string>
+    <string name="win_more">用了 %1$d 步。理想是 %2$d 步：再玩一次拿三星。</string>
+    <string name="win_helped">用 %1$d 步打开，得了点小帮助。</string>
+    <string name="win_chest_open">宝箱打开了！印章“%1$s”收入你的手册。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_title">发条松完了！</string>
+    <string name="lost_text">这个保险箱最多 %1$d 步就能打开。找找能带动其他转盘的那个。</string>
+    <string name="lost_undo">撤销上一步</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">手指在转盘上滑动即可转动，一格一格地转。轻点一下转一格。</string>
+    <string name="how_2">当每条金线下的所有转盘都显示该金线的符号时，保险箱就会打开。</string>
+    <string name="how_3">连杆会带动另一个转盘，交叉连杆则反向带动：松手前预览会显示出来。连续两次转同一个转盘只算一步。</string>
+    <string name="how_4">发条只允许有限的步数。撤销、提示和重新开始都免费且不限次数。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、无需等待、无需账号。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即清除全部</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">锁匠手册</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待赢取的印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最佳连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另外还在路的尽头之外打开了 %1$d 个保险箱。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>
