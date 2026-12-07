@@ -4,6 +4,7 @@
     <string name="loading">Бако готовит сейф…</string>
 
     <!-- Accueil -->
+    <string name="home_play">Набрать код</string>
     <string name="home_resume">Продолжить уровень %1$d</string>
     <string name="home_daily_locked">Сейф дня — с уровня %1$d</string>
     <string name="home_daily_done">Сейф дня открыт</string>

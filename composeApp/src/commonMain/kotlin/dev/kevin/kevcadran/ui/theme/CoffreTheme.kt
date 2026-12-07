@@ -6,22 +6,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : ivoire, encre café, laiton pour la mécanique, bleu roi pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : velours bordeaux, laiton gravé, acier noirci et ivoire ; Material 3 pour les composants système. */
 @Composable
 fun CoffreTheme(content: @Composable () -> Unit) {
     val scheme =
         lightColorScheme(
-            primary = CoffreColors.Action,
-            onPrimary = CoffreColors.White,
-            secondary = CoffreColors.Sun,
-            onSecondary = CoffreColors.Ink,
-            background = CoffreColors.Sand,
-            onBackground = CoffreColors.Ink,
-            surface = CoffreColors.Paper,
+            primary = CoffreColors.BrassEdge,
+            onPrimary = CoffreColors.Ivory,
+            secondary = CoffreColors.BrassFace,
+            onSecondary = CoffreColors.Iron,
+            background = CoffreColors.Velvet,
+            onBackground = CoffreColors.Ivory,
+            surface = CoffreColors.Ivory,
             onSurface = CoffreColors.Ink,
-            surfaceVariant = CoffreColors.SandDeep,
+            surfaceVariant = CoffreColors.IvoryDeep,
             onSurfaceVariant = CoffreColors.InkSoft,
-            outline = CoffreColors.SandLine,
+            outline = CoffreColors.IvoryLine,
             error = CoffreColors.Danger,
         )
     MaterialTheme(colorScheme = scheme) {

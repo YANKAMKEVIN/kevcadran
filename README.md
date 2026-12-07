@@ -43,6 +43,29 @@ solveur dans les tests. Ensuite, des coffres sans fin générés à la volée (h
 coffre-trésor et un sceau dans le carnet toutes les 10 victoires, et un coffre du jour, le même pour
 tous, qui fait grandir une série.
 
+## L'habillage : laiton gravé et velours
+
+L'interface est faite de ce dont parle le jeu, la porte d'un coffre-fort doublée de velours :
+
+- **Matière** : velours bordeaux au fond de tous les écrans (plus clair sous la lampe, lustre de fils
+  couchés), plaques de laiton brossé découpées et rivetées, acier noirci où les chiffres sont frappés en
+  ivoire, plaques d'ivoire gravé vissées pour les textes (réglages, carnet, fenêtres).
+- **Lettrage** : Stardos Stencil (OFL, licence dans `composeResources/files/licences/`), le pochoir des
+  plaques de coffre, pour le nom du jeu, les libellés, les titres et les chiffres ; Nunito pour le texte
+  courant. Hors écriture latine, la police du système prend le relais (sauf le nom du jeu, en français).
+- **Bouton** : une plaque de laiton avec une molette crantée à sa tête et son index ; les boutons à icône
+  sont des molettes crantées ; les outils (annuler, indice, recommencer) sont des étiquettes de laiton
+  pendues à une tringle, l'indice gravé d'un stéthoscope de perceur.
+- **Verbe** : « Composer le code » lance le prochain niveau (traduit dans les 12 langues).
+- **Mouvement** : à l'ouverture, les molettes de la combinaison roulent jusqu'au numéro du niveau ; au
+  repos, la molette du bouton cranote d'un chiffre toutes les 4 secondes environ, rien ne se redessine
+  entre deux crans, et tout est immobile quand les animations sont coupées (`LocalAnimated`).
+- La barre « coffre dans N niveaux » est une barrette d'acier où chaque niveau gagné libère une goupille ;
+  le compteur de coups est un compteur à rouleaux ; la consigne est gravée sur une plaque d'acier.
+
+`ecrans/CapturesTest` (bureau) rend les écrans en PNG dans `composeApp/build/reports/captures/`
+(portrait 360 x 800 dp, paysage 800 x 360, plusieurs langues).
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.

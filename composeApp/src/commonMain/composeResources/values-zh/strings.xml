@@ -4,6 +4,7 @@
     <string name="loading">巴科正在准备保险箱……</string>
 
     <!-- Accueil -->
+    <string name="home_play">拨出密码</string>
     <string name="home_resume">继续第 %1$d 关</string>
     <string name="home_daily_locked">第 %1$d 关解锁每日保险箱</string>
     <string name="home_daily_done">今日保险箱已打开</string>

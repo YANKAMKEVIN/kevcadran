@@ -1,10 +1,6 @@
 package dev.kevin.kevcadran.ui.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -12,61 +8,64 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import dev.kevin.kevcadran.ui.theme.CoffreColors
 import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
 import dev.kevin.kevcadran.ui.theme.Spacing
 
-/** Fond de tous les écrans : sable clair qui fonce doucement vers le bas, contenu dans la zone sûre. */
-@Composable
-fun ScreenBackground(
-    modifier: Modifier = Modifier,
-    content: @Composable BoxScope.() -> Unit,
-) {
-    Box(
-        modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(CoffreColors.Sand, CoffreColors.SandDeep)))
-            .safeDrawingPadding(),
-        content = content,
-    )
-}
-
-/** Carte de papier : le support des textes hors du plateau. */
+/**
+ * Plaque d'ivoire gravé, cerclée de laiton et vissée aux quatre coins : le support des textes hors du
+ * coffre (réglages, carnet, fenêtres). On y écrit à l'encre café. [frame] change le cerclage (laiton
+ * clair pour l'atelier en cours, par exemple).
+ */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
+    frame: Color = CoffreColors.BrassShade,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier
-            .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(CoffreColors.Paper)
-            .border(Dimens.border, CoffreColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
-            .padding(Spacing.l),
+            .drawBehind { drawIvoryPlaque(frame) }
+            .padding(horizontal = Spacing.xl, vertical = Spacing.l)
+            .padding(bottom = Dimens.plateDrop),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
     )
 }
 
-/** Écran secondaire (réglages, carnet) : bouton retour, titre, contenu centré de largeur bornée. */
+/** La plaque d'ivoire et ses quatre vis. */
+fun DrawScope.drawIvoryPlaque(frame: Color) {
+    drawPlate(Plate.IVORY, frame = frame)
+    val face = size.height - Dimens.plateDrop.toPx()
+    val inset = Dimens.plateCut.toPx() + Dimens.plateFrame.toPx()
+    val r = Dimens.rivetSmall.toPx() / 2 + 1f
+    drawScrew(Offset(inset, inset), r, SCREWS[0])
+    drawScrew(Offset(size.width - inset, inset), r, SCREWS[1])
+    drawScrew(Offset(inset, face - inset), r, SCREWS[2])
+    drawScrew(Offset(size.width - inset, face - inset), r, SCREWS[3])
+}
+
+/**
+ * Écran secondaire (réglages, carnet) : la molette de retour, le titre au pochoir ivoire sur le velours,
+ * contenu centré de largeur bornée.
+ */
 @Composable
 fun MenuScaffold(
     title: String,
@@ -79,7 +78,15 @@ fun MenuScaffold(
         Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
             Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
                 RoundIconButton(CoffreIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = CoffreTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+                EngravedText(
+                    title,
+                    CoffreTheme.type.title.copy(color = CoffreColors.Ivory),
+                    CoffreColors.VelvetDeep,
+                    Modifier.padding(start = Spacing.m).weight(1f).semantics { heading() },
+                    textAlign = TextAlign.Start,
+                    maxLines = 1,
+                    depth = Dimens.plateBevel,
+                )
             }
             Column(
                 Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
@@ -103,34 +110,14 @@ fun StarRow(
             Icon(
                 CoffreIcons.Star,
                 contentDescription = null,
-                tint = if (i < count) CoffreColors.Sun else CoffreColors.InkFaint,
+                tint = if (i < count) CoffreColors.BrassLight else CoffreColors.InkFaint,
                 modifier = Modifier.size(size),
             )
         }
     }
 }
 
-/** Jauge de progression en pilule (vers le prochain coffre). */
-@Composable
-fun ProgressPill(
-    fraction: Float,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier
-            .height(Dimens.progressBar)
-            .clip(CircleShape)
-            .background(CoffreColors.SandLine),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
-                .height(Dimens.progressBar)
-                .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(CoffreColors.Sun, CoffreColors.SunDeep))),
-        )
-    }
-}
-
 const val MAX_STARS = 3
-private const val MIN_FILL = 0.04f
+
+/** Les vis des quatre coins ne sont pas toutes serrées dans le même sens. */
+private val SCREWS = floatArrayOf(30f, -45f, 80f, 10f)

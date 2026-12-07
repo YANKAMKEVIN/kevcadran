@@ -4,6 +4,7 @@
     <string name="loading">Bako is getting the safe ready…</string>
 
     <!-- Accueil -->
+    <string name="home_play">Dial the code</string>
     <string name="home_resume">Resume level %1$d</string>
     <string name="home_daily_locked">Safe of the day from level %1$d</string>
     <string name="home_daily_done">Safe of the day opened</string>

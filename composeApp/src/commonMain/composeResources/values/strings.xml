@@ -5,6 +5,7 @@
     <string name="loading">Bako prépare le coffre…</string>
 
     <!-- Accueil -->
+    <string name="home_play">Composer le code</string>
     <string name="home_resume">Reprendre le niveau %1$d</string>
     <string name="home_daily_locked">Coffre du jour dès le niveau %1$d</string>
     <string name="home_daily_done">Coffre du jour ouvert</string>

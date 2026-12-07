@@ -1,8 +1,6 @@
 package dev.kevin.kevcadran.ui.album
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -19,7 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -45,7 +42,8 @@ import dev.kevin.kevcadran.resources.back
 import dev.kevin.kevcadran.resources.stars
 import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.components.MenuScaffold
-import dev.kevin.kevcadran.ui.components.ProgressPill
+import dev.kevin.kevcadran.ui.components.PinRow
+import dev.kevin.kevcadran.ui.components.drawIvoryPlaque
 import dev.kevin.kevcadran.ui.game.drawGlyph
 import dev.kevin.kevcadran.ui.text.stageName
 import dev.kevin.kevcadran.ui.theme.CoffreColors
@@ -77,11 +75,14 @@ fun AlbumScreenContent(
             Text(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = CoffreTheme.type.bodyStrong,
+                style = CoffreTheme.type.bodyStrong.copy(color = CoffreColors.Ivory),
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = CoffreTheme.type.body)
+                Text(
+                    pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond),
+                    style = CoffreTheme.type.body.copy(color = CoffreColors.Ivory),
+                )
             }
         }
     }
@@ -90,14 +91,18 @@ fun AlbumScreenContent(
 @Composable
 private fun Stage(card: StageCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
+    val frame =
+        when {
+            card.current -> CoffreColors.BrassLight
+            reached -> CoffreColors.BrassShade
+            else -> CoffreColors.IvoryLine
+        }
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (reached) CoffreColors.Paper else CoffreColors.SandDeep)
-            .border(Dimens.border, if (card.current) CoffreColors.Action else CoffreColors.SandLine, shape)
-            .padding(Spacing.m)
+            .drawBehind { drawIvoryPlaque(frame) }
+            .padding(horizontal = Spacing.l, vertical = Spacing.m)
+            .padding(bottom = Dimens.plateDrop)
             .testTag("atelier-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
@@ -106,7 +111,7 @@ private fun Stage(card: StageCard) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(stageName(card.index)), style = CoffreTheme.type.heading)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                PinRow(card.won, Campaign.STAGE, Modifier.fillMaxWidth())
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),

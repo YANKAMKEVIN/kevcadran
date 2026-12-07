@@ -4,6 +4,7 @@
     <string name="loading">बाको तिजोरी तैयार कर रहा है…</string>
 
     <!-- Accueil -->
+    <string name="home_play">कोड घुमाओ</string>
     <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
     <string name="home_daily_locked">आज की तिजोरी स्तर %1$d से</string>
     <string name="home_daily_done">आज की तिजोरी खुल गई</string>
