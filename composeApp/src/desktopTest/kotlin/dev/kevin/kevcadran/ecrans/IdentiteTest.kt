@@ -162,7 +162,10 @@ class IdentiteTest {
 
     private fun hasContentDescriptionText(value: String) =
         SemanticsMatcher("description « $value »") {
-            it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().contains(value)
+            it.config
+                .getOrNull(SemanticsProperties.ContentDescription)
+                .orEmpty()
+                .contains(value)
         }
 
     private fun ComposeUiTest.waitTag(tag: String) =

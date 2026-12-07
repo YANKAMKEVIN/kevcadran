@@ -115,7 +115,12 @@ object Combination {
     private const val ROLL_MS = 650
     private const val ROLL_MS_EACH = 220
 
-    fun digits(number: Int): List<Int> = number.coerceAtLeast(0).toString().padStart(MIN_WHEELS, '0').map { it - '0' }
+    fun digits(number: Int): List<Int> =
+        number
+            .coerceAtLeast(0)
+            .toString()
+            .padStart(MIN_WHEELS, '0')
+            .map { it - '0' }
 
     /** D'où part la molette [index] : quelques chiffres plus haut, et plus loin pour celles de droite. */
     fun start(
