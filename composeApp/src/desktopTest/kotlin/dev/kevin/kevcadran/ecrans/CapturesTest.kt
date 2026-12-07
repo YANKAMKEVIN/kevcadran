@@ -47,7 +47,10 @@ import dev.kevin.kit.ui.PlatformServices
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import java.awt.image.BufferedImage
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.Base64
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -157,8 +160,21 @@ class CapturesTest {
                 }
             assertTrue(pixels.toSet().size > MIN_COLORS, "$name : capture vide")
             ImageIO.write(image, "png", File("build/reports/captures/$name.png").apply { parentFile.mkdirs() })
+            if (System.getenv("CI") != null && name in JOURNAL) printToLog(name, image)
         }
         stopKoin()
+    }
+
+    /** Copie JPEG dans le journal de la CI (base64 par tranches), lisible là où les artefacts ne le sont pas. */
+    private fun printToLog(
+        name: String,
+        image: BufferedImage,
+    ) {
+        val rgb = BufferedImage(image.width, image.height, BufferedImage.TYPE_INT_RGB)
+        rgb.createGraphics().apply { drawImage(image, 0, 0, null) }.dispose()
+        val bytes = ByteArrayOutputStream().also { ImageIO.write(rgb, "jpg", it) }.toByteArray()
+        val chunks = Base64.getEncoder().encodeToString(bytes).chunked(CHUNK)
+        chunks.forEachIndexed { i, chunk -> println("CAPTURE $name ${i + 1}/${chunks.size} $chunk") }
     }
 
     private fun ComposeUiTest.exists(tag: String) = onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
@@ -210,6 +226,8 @@ class CapturesTest {
         const val LOSS_DEPTH = 16
         const val STRIDE = 16
         const val MIN_COLORS = 8
+        const val CHUNK = 3_000
+        val JOURNAL = setOf("accueil", "accueil-paysage", "partie", "partie-indice", "pause", "victoire", "reglages", "carnet", "accueil-ar")
     }
 }
 
