@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -20,11 +21,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.LayoutDirection
 import dev.kevin.kevcadran.ui.components.LocalAnimated
 import dev.kevin.kevcadran.ui.components.Plate
 import dev.kevin.kevcadran.ui.components.drawPlate
@@ -48,6 +51,16 @@ fun CombinationWheels(
     modifier: Modifier = Modifier,
 ) {
     val digits = Combination.digits(number)
+    // Un nombre se lit de gauche à droite, même en arabe ou en ourdou.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Wheels(digits, label, modifier) }
+}
+
+@Composable
+private fun Wheels(
+    digits: List<Int>,
+    label: String,
+    modifier: Modifier,
+) {
     Row(
         modifier
             .clearAndSetSemantics { contentDescription = label }
@@ -138,4 +151,4 @@ private val SHADOW = Color(0xCC000000)
 private val DRUM = listOf(Color(0xFF060606), Color(0xFF2E2C2A), Color(0xFF3A3734), Color(0xFF2E2C2A), Color(0xFF060606))
 private const val DIGITS = 10
 private const val PITCH = 0.46f
-private const val INDEX = 0.16f
+private const val INDEX = 0.1f

@@ -8,7 +8,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.LayoutDirection
 import dev.kevin.kevcadran.ui.theme.CoffreColors
 import dev.kevin.kevcadran.ui.theme.Dimens
 
@@ -23,6 +25,7 @@ fun PinRow(
     of: Int,
     modifier: Modifier = Modifier,
 ) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Canvas(modifier.height(Dimens.pinRail).clearAndSetSemantics {}) {
         drawPlate(Plate.IRON, cut = Dimens.plateCutSmall.toPx())
         val face = size.height - Dimens.plateDrop.toPx()
@@ -30,7 +33,9 @@ fun PinRow(
         val step = if (of > 1) (size.width - 2 * margin) / (of - 1) else 0f
         val r = Dimens.pin.toPx() / 2
         repeat(of) { i ->
-            val c = Offset(margin + i * step, face / 2)
+            // Les goupilles se libèrent dans le sens de la lecture.
+            val slot = if (rtl) of - 1 - i else i
+            val c = Offset(margin + slot * step, face / 2)
             if (i < released.coerceIn(0, of)) drawReleasedPin(c, r) else drawEmptySocket(c, r)
         }
     }

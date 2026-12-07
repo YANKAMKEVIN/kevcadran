@@ -59,6 +59,7 @@ import dev.kevin.kevcadran.ui.components.Mascot
 import dev.kevin.kevcadran.ui.components.Mood
 import dev.kevin.kevcadran.ui.components.Panel
 import dev.kevin.kevcadran.ui.components.PinRow
+import dev.kevin.kevcadran.ui.text.keepPunctuation
 import dev.kevin.kevcadran.ui.text.label
 import dev.kevin.kevcadran.ui.text.stageName
 import dev.kevin.kevcadran.ui.text.victoryTitle
@@ -110,7 +111,7 @@ fun WinOverlay(
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
                 EngravedText(
-                    stringResource(victoryTitle(overlay.title)),
+                    keepPunctuation(stringResource(victoryTitle(overlay.title))),
                     CoffreTheme.type.display,
                     CoffreColors.Iron,
                     Modifier.semantics { heading() },

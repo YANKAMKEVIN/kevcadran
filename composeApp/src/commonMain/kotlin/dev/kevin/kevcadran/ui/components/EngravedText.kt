@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -31,7 +32,13 @@ fun EngravedText(
     autoSize: TextAutoSize? = null,
 ) {
     val aligned = style.copy(textAlign = textAlign)
-    Box(modifier) {
+    val place =
+        when (textAlign) {
+            TextAlign.Center -> Alignment.TopCenter
+            TextAlign.End, TextAlign.Right -> Alignment.TopEnd
+            else -> Alignment.TopStart
+        }
+    Box(modifier, contentAlignment = place) {
         BasicText(
             text,
             style = aligned.copy(color = highlight),
