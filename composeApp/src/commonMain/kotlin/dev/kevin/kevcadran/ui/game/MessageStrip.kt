@@ -7,8 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevcadran.domain.campaign.Lesson
 import dev.kevin.kevcadran.domain.model.Blocker
 import dev.kevin.kevcadran.domain.model.GameState
@@ -101,11 +103,13 @@ fun MessageStrip(
                 if (message.icon != null) {
                     Icon(message.icon, contentDescription = null, tint = message.tone.sign, modifier = Modifier.size(Dimens.star))
                 }
-                Text(
+                // Une longue consigne (l'indice) rapetisse un peu plutôt que d'être coupée.
+                BasicText(
                     message.text,
                     style = CoffreTheme.type.bodyStrong.copy(color = CoffreColors.Ivory),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = MIN_TEXT, maxFontSize = CoffreTheme.type.bodyStrong.fontSize),
                 )
             }
         }
@@ -163,3 +167,5 @@ private val Lesson.text: StringResource
             Lesson.LINK -> Res.string.lesson_link
             Lesson.UNDO -> Res.string.lesson_undo
         }
+
+private val MIN_TEXT = 13.sp
