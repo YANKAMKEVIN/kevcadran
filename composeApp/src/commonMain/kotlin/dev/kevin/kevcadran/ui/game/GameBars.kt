@@ -1,6 +1,5 @@
 package dev.kevin.kevcadran.ui.game
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,21 +7,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevcadran.domain.campaign.Campaign
 import dev.kevin.kevcadran.domain.model.GameState
 import dev.kevin.kevcadran.domain.model.Status
@@ -42,8 +38,9 @@ import dev.kevin.kevcadran.resources.tool_hint
 import dev.kevin.kevcadran.resources.tool_restart
 import dev.kevin.kevcadran.resources.tool_undo
 import dev.kevin.kevcadran.ui.components.CoffreIcons
+import dev.kevin.kevcadran.ui.components.Plate
 import dev.kevin.kevcadran.ui.components.RoundIconButton
-import dev.kevin.kevcadran.ui.components.pulse
+import dev.kevin.kevcadran.ui.components.drawPlate
 import dev.kevin.kevcadran.ui.text.stageName
 import dev.kevin.kevcadran.ui.theme.CoffreColors
 import dev.kevin.kevcadran.ui.theme.CoffreTheme
@@ -76,7 +73,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = CoffreTheme.type.heading,
+                        style = CoffreTheme.type.heading.copy(color = CoffreColors.Ivory),
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -87,13 +84,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = CoffreTheme.type.label,
+                        style = CoffreTheme.type.label.copy(color = CoffreColors.IvoryDeep),
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = CoffreTheme.type.heading,
+                        style = CoffreTheme.type.heading.copy(color = CoffreColors.Ivory),
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -101,20 +98,31 @@ fun GameTopBar(
         Column(
             Modifier
                 .align(Alignment.CenterEnd)
-                .clip(CircleShape)
-                .background(if (last) CoffreColors.Sun else CoffreColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                .drawBehind {
+                    val frame = if (last) CoffreColors.Enamel else CoffreColors.BrassShade
+                    drawPlate(Plate.IRON, cut = Dimens.plateCutSmall.toPx(), frame = frame)
+                }.padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                .padding(bottom = Dimens.plateDrop)
                 .testTag("coups")
                 .clearAndSetSemantics { contentDescription = movesLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("${game.moves}/${level.maxMoves}", style = CoffreTheme.type.number)
-            Text(stringResource(Res.string.game_ideal, level.ideal), style = CoffreTheme.type.caption)
+            Text(
+                "${game.moves}/${level.maxMoves}",
+                style = CoffreTheme.type.digits.copy(fontSize = COUNTER_SIZE, lineHeight = COUNTER_LINE),
+            )
+            Text(
+                stringResource(Res.string.game_ideal, level.ideal),
+                style = CoffreTheme.type.caption.copy(color = CoffreColors.IvoryDeep),
+            )
         }
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, indice, recommencer. */
+/**
+ * Les trois outils du perceur, pendus à une tringle d'acier, gratuits et sans limite : annuler, écouter
+ * au stéthoscope (l'indice), recommencer.
+ */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -123,59 +131,32 @@ fun GameToolBar(
 ) {
     val playing = game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
+        Modifier
+            .fillMaxWidth()
+            .height(Dimens.toolBar)
+            .drawBehind {
+                val y = Spacing.s.toPx()
+                drawLine(CoffreColors.Iron, Offset(0f, y), Offset(size.width, y), Dimens.plateFrame.toPx())
+                drawLine(CoffreColors.IronLight, Offset(0f, y - 1f), Offset(size.width, y - 1f), 1f)
+            }.padding(horizontal = Spacing.l),
         horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
-        Tool(
+        ToolTag(
             CoffreIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.deadEnd && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(CoffreIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(CoffreIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        ToolTag(CoffreIcons.Stethoscope, stringResource(Res.string.tool_hint), "indice", enabled = playing) {
+            onEvent(GameEvent.HintClicked)
+        }
+        ToolTag(CoffreIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en or (impasse : il faut annuler). */
-@Composable
-private fun Tool(
-    icon: ImageVector,
-    label: String,
-    tag: String,
-    enabled: Boolean,
-    urgent: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val beat by pulse(urgent)
-    Column(
-        Modifier.widthIn(min = Dimens.toolWidth),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
-    ) {
-        RoundIconButton(
-            icon = icon,
-            contentDescription = label,
-            onClick = onClick,
-            enabled = enabled,
-            size = Dimens.toolButton,
-            background = if (urgent) CoffreColors.Sun else CoffreColors.Paper,
-            modifier =
-                Modifier.testTag(tag).graphicsLayer {
-                    scaleX = 1f + beat * URGENT_GROW
-                    scaleY = 1f + beat * URGENT_GROW
-                },
-        )
-        Text(
-            label,
-            style = CoffreTheme.type.label.copy(color = if (enabled) CoffreColors.Ink else CoffreColors.InkSoft),
-            modifier = Modifier.clearAndSetSemantics {},
-        )
-    }
-}
-
-private const val URGENT_GROW = 0.12f
+private val COUNTER_SIZE = 20.sp
+private val COUNTER_LINE = 22.sp

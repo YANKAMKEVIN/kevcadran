@@ -23,6 +23,7 @@ import dev.kevin.kevcadran.resources.loading
 import dev.kevin.kevcadran.ui.components.Mascot
 import dev.kevin.kevcadran.ui.components.Mood
 import dev.kevin.kevcadran.ui.components.ScreenBackground
+import dev.kevin.kevcadran.ui.theme.CoffreColors
 import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
 import dev.kevin.kevcadran.ui.theme.Spacing
@@ -95,6 +96,10 @@ private fun Loading() {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Mascot(Mood.HAPPY, Modifier.size(Dimens.mascotSmall))
-        Text(stringResource(Res.string.loading), style = CoffreTheme.type.bodyStrong, modifier = Modifier.padding(top = Spacing.m))
+        Text(
+            stringResource(Res.string.loading),
+            style = CoffreTheme.type.bodyStrong.copy(color = CoffreColors.Ivory),
+            modifier = Modifier.padding(top = Spacing.m),
+        )
     }
 }

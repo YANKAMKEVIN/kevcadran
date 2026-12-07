@@ -1,10 +1,11 @@
 package dev.kevin.kevcadran.ui.home
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,58 +13,27 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.kevin.kevcadran.domain.campaign.Campaign
 import dev.kevin.kevcadran.presentation.home.HomeEvent
 import dev.kevin.kevcadran.presentation.home.HomeUiState
 import dev.kevin.kevcadran.presentation.home.HomeViewModel
 import dev.kevin.kevcadran.resources.Res
-import dev.kevin.kevcadran.resources.album_title
 import dev.kevin.kevcadran.resources.app_title
-import dev.kevin.kevcadran.resources.chest_in
-import dev.kevin.kevcadran.resources.game_beyond
-import dev.kevin.kevcadran.resources.game_daily
 import dev.kevin.kevcadran.resources.game_level
-import dev.kevin.kevcadran.resources.home_daily_done
-import dev.kevin.kevcadran.resources.home_daily_locked
-import dev.kevin.kevcadran.resources.home_daily_pitch
-import dev.kevin.kevcadran.resources.home_resume
-import dev.kevin.kevcadran.resources.settings_title
-import dev.kevin.kevcadran.resources.stars
-import dev.kevin.kevcadran.resources.streak
-import dev.kevin.kevcadran.ui.components.AppButton
-import dev.kevin.kevcadran.ui.components.ButtonStyle
-import dev.kevin.kevcadran.ui.components.CoffreIcons
 import dev.kevin.kevcadran.ui.components.Mascot
 import dev.kevin.kevcadran.ui.components.Mood
-import dev.kevin.kevcadran.ui.components.OutlinedText
-import dev.kevin.kevcadran.ui.components.ProgressPill
-import dev.kevin.kevcadran.ui.components.RoundIconButton
 import dev.kevin.kevcadran.ui.components.ScreenBackground
-import dev.kevin.kevcadran.ui.components.pulse
-import dev.kevin.kevcadran.ui.text.stageName
-import dev.kevin.kevcadran.ui.theme.CoffreColors
-import dev.kevin.kevcadran.ui.theme.CoffreTheme
 import dev.kevin.kevcadran.ui.theme.Dimens
 import dev.kevin.kevcadran.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -74,8 +44,11 @@ fun HomeScreen(viewModel: HomeViewModel = koinViewModel()) {
 }
 
 /**
- * L'accueil : un seul gros bouton, sous le pouce, qui lance le prochain niveau. Autour : le titre,
- * Bako, l'atelier en cours et le prochain coffre-trésor ; le coffre du jour vient en second.
+ * L'accueil, la porte du coffre doublée de velours : en haut les étoiles et les molettes du carnet et des
+ * réglages ; au milieu la plaque du fabricant, la combinaison (le numéro du prochain niveau) avec Bako à
+ * côté, et la barrette de goupilles vers le prochain coffre-trésor ; sous le pouce, la plaque de laiton
+ * « Composer le code ». En portrait, son haut est toujours à 73 % de la hauteur, quelle que soit la
+ * langue ; en paysage, la porte passe à gauche et les commandes à droite.
  */
 @Composable
 fun HomeScreenContent(
@@ -84,141 +57,87 @@ fun HomeScreenContent(
 ) {
     ScreenBackground(Modifier.testTag("ecran-accueil")) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val screen = maxHeight
-            val buttonTop = screen * BUTTON_AT
-            Column(Modifier.fillMaxWidth().height(buttonTop), horizontalAlignment = Alignment.CenterHorizontally) {
-                TopRow(state, onEvent)
-                Column(
-                    Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
-                ) {
-                    OutlinedText(
-                        stringResource(Res.string.app_title),
-                        CoffreTheme.type.display,
-                        CoffreColors.Ink,
-                        Modifier.semantics { heading() },
-                        fill = Brush.verticalGradient(listOf(CoffreColors.White, CoffreColors.Sun)),
-                        outlineWidth = Dimens.logoOutline,
-                    )
-                    Mascot(Mood.HAPPY, Modifier.size(min(Dimens.mascotBig, screen * MASCOT_SHARE)))
-                    Journey(state)
-                }
+            if (maxWidth > maxHeight) {
+                Landscape(state, onEvent, maxHeight)
+            } else {
+                Portrait(state, onEvent, maxHeight)
             }
+        }
+    }
+}
+
+@Composable
+private fun Portrait(
+    state: HomeUiState,
+    onEvent: (HomeEvent) -> Unit,
+    screen: Dp,
+) {
+    val buttonTop = screen * BUTTON_AT
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().height(buttonTop), horizontalAlignment = Alignment.CenterHorizontally) {
+            HomeHeader(state, onEvent)
             Column(
-                Modifier.align(Alignment.TopCenter).offset(y = buttonTop).padding(horizontal = Spacing.l),
+                Modifier.weight(1f).fillMaxWidth().padding(horizontal = Spacing.l),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.m),
+                verticalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterVertically),
             ) {
-                val beat by pulse(active = state.level == 1 && !state.inProgress)
-                AppButton(
-                    stringResource(if (state.inProgress) Res.string.home_resume else Res.string.game_level, state.level),
-                    { onEvent(HomeEvent.PlayClicked) },
-                    Modifier
-                        .widthIn(min = Dimens.buttonMinWidth)
-                        .testTag("jouer")
-                        .graphicsLayer {
-                            scaleX = 1f + beat * PLAY_GROW
-                            scaleY = 1f + beat * PLAY_GROW
-                        },
-                    ButtonStyle.PRIMARY,
-                )
-                Daily(state, onEvent)
+                Door(state, min(Dimens.mascotHome, screen * MASCOT_SHARE))
+                Journey(state)
             }
         }
-    }
-}
-
-/** Étoiles à gauche ; carnet de route et réglages à droite. */
-@Composable
-private fun TopRow(
-    state: HomeUiState,
-    onEvent: (HomeEvent) -> Unit,
-) {
-    val starsLabel = pluralStringResource(Res.plurals.stars, state.stars, state.stars)
-    Row(
-        Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-    ) {
-        Row(
+        HomeActions(
+            state,
+            onEvent,
             Modifier
-                .clip(CircleShape)
-                .background(CoffreColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xs)
-                .clearAndSetSemantics { contentDescription = starsLabel },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-        ) {
-            Icon(CoffreIcons.Star, contentDescription = null, tint = CoffreColors.SunDeep, modifier = Modifier.size(Dimens.star))
-            Text("${state.stars}", style = CoffreTheme.type.number)
-        }
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.End)) {
-            RoundIconButton(
-                CoffreIcons.Album,
-                stringResource(Res.string.album_title),
-                { onEvent(HomeEvent.AlbumClicked) },
-                Modifier.testTag("carnet"),
-            )
-            RoundIconButton(
-                CoffreIcons.Settings,
-                stringResource(Res.string.settings_title),
-                { onEvent(HomeEvent.SettingsClicked) },
-                Modifier.testTag("reglages"),
-            )
-        }
-    }
-}
-
-/** Où en est la route : l'atelier en cours et le chemin jusqu'au prochain coffre-trésor. */
-@Composable
-private fun Journey(state: HomeUiState) {
-    Column(
-        Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-    ) {
-        val beyond = state.level > Campaign.LEVELS
-        Text(
-            stringResource(if (beyond) Res.string.game_beyond else stageName(state.stage)),
-            style = CoffreTheme.type.heading,
-            textAlign = TextAlign.Center,
+                .align(Alignment.TopCenter)
+                .offset(y = buttonTop)
+                .padding(horizontal = Spacing.l)
+                .widthIn(max = Dimens.menuMaxWidth),
         )
-        if (!beyond) {
-            ProgressPill((Campaign.STAGE - state.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth(PILL_WIDTH))
-            Text(pluralStringResource(Res.plurals.chest_in, state.toChest, state.toChest), style = CoffreTheme.type.label)
-        }
     }
 }
 
-/** Le départ du jour : un casse-tête par jour, qui fait grandir une série. Fermé tant que les règles s'apprennent. */
 @Composable
-private fun Daily(
+private fun Landscape(
     state: HomeUiState,
     onEvent: (HomeEvent) -> Unit,
+    screen: Dp,
 ) {
-    if (!state.dailyOpen) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Icon(CoffreIcons.Lock, contentDescription = null, tint = CoffreColors.InkSoft, modifier = Modifier.size(Dimens.star))
-            Text(stringResource(Res.string.home_daily_locked, HomeViewModel.DAILY_FROM + 1), style = CoffreTheme.type.label)
+    Row(Modifier.fillMaxSize().padding(horizontal = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+        Column(
+            Modifier.weight(1f).fillMaxHeight(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Door(state, min(Dimens.mascotHome, screen * LANDSCAPE_MASCOT))
         }
-        return
+        Column(
+            Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
+        ) {
+            HomeHeader(state, onEvent)
+            Journey(state)
+            HomeActions(state, onEvent, Modifier.widthIn(max = Dimens.menuMaxWidth).padding(bottom = Spacing.s))
+        }
     }
-    AppButton(
-        stringResource(if (state.dailyDone) Res.string.home_daily_done else Res.string.game_daily),
-        { onEvent(HomeEvent.DailyClicked) },
-        Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("jour"),
-        enabled = !state.dailyDone,
-        small = true,
-    )
-    if (state.streak > 0) {
-        Text(pluralStringResource(Res.plurals.streak, state.streak, state.streak), style = CoffreTheme.type.label)
-    } else {
-        Text(stringResource(Res.string.home_daily_pitch), style = CoffreTheme.type.label)
+}
+
+/** La porte : la plaque du fabricant, puis la combinaison avec Bako assis à côté. */
+@Composable
+private fun Door(
+    state: HomeUiState,
+    mascot: Dp,
+) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        Nameplate(stringResource(Res.string.app_title), Modifier.widthIn(max = Dimens.nameplateMaxWidth).fillMaxWidth())
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            CombinationWheels(state.level, stringResource(Res.string.game_level, state.level), Modifier.testTag("combinaison"))
+            Mascot(Mood.HAPPY, Modifier.size(mascot))
+        }
     }
 }
 
 private const val BUTTON_AT = 0.73f
-private const val MASCOT_SHARE = 0.24f
-private const val PILL_WIDTH = 0.7f
-private const val PLAY_GROW = 0.05f
+private const val MASCOT_SHARE = 0.12f
+private const val LANDSCAPE_MASCOT = 0.24f

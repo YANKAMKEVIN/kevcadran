@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -53,13 +52,14 @@ import dev.kevin.kevcadran.resources.win_unlock
 import dev.kevin.kevcadran.ui.components.AppButton
 import dev.kevin.kevcadran.ui.components.ButtonStyle
 import dev.kevin.kevcadran.ui.components.CoffreIcons
+import dev.kevin.kevcadran.ui.components.EngravedText
 import dev.kevin.kevcadran.ui.components.LocalAnimated
 import dev.kevin.kevcadran.ui.components.MAX_STARS
 import dev.kevin.kevcadran.ui.components.Mascot
 import dev.kevin.kevcadran.ui.components.Mood
-import dev.kevin.kevcadran.ui.components.OutlinedText
 import dev.kevin.kevcadran.ui.components.Panel
-import dev.kevin.kevcadran.ui.components.ProgressPill
+import dev.kevin.kevcadran.ui.components.PinRow
+import dev.kevin.kevcadran.ui.text.keepPunctuation
 import dev.kevin.kevcadran.ui.text.label
 import dev.kevin.kevcadran.ui.text.stageName
 import dev.kevin.kevcadran.ui.text.victoryTitle
@@ -110,13 +110,12 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
-                    stringResource(victoryTitle(overlay.title)),
+                EngravedText(
+                    keepPunctuation(stringResource(victoryTitle(overlay.title))),
                     CoffreTheme.type.display,
-                    CoffreColors.Ink,
+                    CoffreColors.Iron,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(CoffreColors.White, CoffreColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
+                    depth = Dimens.plateDrop,
                 )
                 Mascot(if (overlay.stars == MAX_STARS) Mood.PROUD else Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
@@ -170,7 +169,7 @@ private fun Stars(
             Icon(
                 CoffreIcons.Star,
                 contentDescription = null,
-                tint = if (lit) CoffreColors.Sun else CoffreColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) CoffreColors.BrassLight else CoffreColors.Ivory.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -201,7 +200,7 @@ private fun Rewards(overlay: Overlay.Won) {
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+            PinRow(Campaign.STAGE - overlay.toChest, Campaign.STAGE, Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = CoffreTheme.type.label,

@@ -43,7 +43,7 @@ import dev.kevin.kevcadran.ui.theme.Dimens
 import dev.kevin.kevcadran.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Voile sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
+/** Voile de velours sombre qui arrête les touchers : le plateau reste visible dessous, à sa place. */
 @Composable
 fun Scrim(
     modifier: Modifier = Modifier,
@@ -53,7 +53,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(CoffreColors.Scrim)
+            .background(CoffreColors.VelvetScrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )

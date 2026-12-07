@@ -4,6 +4,7 @@
     <string name="loading">باکو تجوری تیار کر رہا ہے…</string>
 
     <!-- Accueil -->
+    <string name="home_play">کوڈ گھماؤ</string>
     <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
     <string name="home_daily_locked">آج کی تجوری لیول %1$d سے</string>
     <string name="home_daily_done">آج کی تجوری کھل گئی</string>

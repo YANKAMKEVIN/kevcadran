@@ -4,6 +4,7 @@
     <string name="loading">باكو يجهّز الخزنة…</string>
 
     <!-- Accueil -->
+    <string name="home_play">أدِر الرمز</string>
     <string name="home_resume">متابعة المستوى %1$d</string>
     <string name="home_daily_locked">خزنة اليوم ابتداءً من المستوى %1$d</string>
     <string name="home_daily_done">فُتحت خزنة اليوم</string>

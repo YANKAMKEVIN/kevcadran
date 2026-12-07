@@ -38,10 +38,48 @@ object Dimens {
     val stamp = 64.dp
     val progressBar = 14.dp
     val hand = 54.dp
-    val messageStrip = 56.dp
+    val messageStrip = 64.dp
     val toolWidth = 76.dp
     val mascotSmall = 96.dp
     val titleOutline = 6.dp
     val logoOutline = 8.dp
     val chip = 36.dp
+
+    /** Plaques de métal et d'ivoire : coin coupé, biseau, ombre portée, rivets et vis. */
+    val plateCut = 10.dp
+    val plateCutSmall = 6.dp
+    val plateBevel = 2.dp
+    val plateDrop = 3.dp
+    val plateFrame = 3.dp
+    val rivet = 7.dp
+    val rivetSmall = 5.dp
+    val brushStep = 3.dp
+
+    /** Le bouton-plaque principal (molette à sa tête) et les plaques secondaires. */
+    val dialButton = 66.dp
+    val dialInset = 7.dp
+
+    /** Molette crantée des boutons à icône, et ses dents. */
+    val knob = 50.dp
+    val knurlDepth = 3.dp
+
+    /** Étiquette de laiton des outils du perceur. */
+    val toolTag = 58.dp
+
+    /** Molettes à chiffres de la combinaison (titre) et compteur à rouleaux (partie). */
+    val wheelWidth = 40.dp
+    val wheelHeight = 64.dp
+    val counterDigit = 22.dp
+    val counterHeight = 38.dp
+
+    /** Goupilles vers le prochain coffre-trésor. */
+    val pin = 12.dp
+    val pinRail = 22.dp
+
+    /** Lustre du velours : pas des fils couchés. */
+    val velvetNap = 4.dp
+
+    /** Bako, plus petit qu'avant : il accompagne la plaque sans la cacher. */
+    val mascotHome = 92.dp
+    val nameplateMaxWidth = 340.dp
 }

@@ -4,6 +4,7 @@
     <string name="loading">Bako está preparando la caja fuerte…</string>
 
     <!-- Accueil -->
+    <string name="home_play">Marcar la clave</string>
     <string name="home_resume">Continuar el nivel %1$d</string>
     <string name="home_daily_locked">Caja fuerte del día desde el nivel %1$d</string>
     <string name="home_daily_done">Caja fuerte del día abierta</string>

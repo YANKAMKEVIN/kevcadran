@@ -4,6 +4,7 @@
     <string name="loading">বাকো সিন্দুক তৈরি করছে…</string>
 
     <!-- Accueil -->
+    <string name="home_play">কোড ঘোরাও</string>
     <string name="home_resume">লেভেল %1$d আবার শুরু করুন</string>
     <string name="home_daily_locked">লেভেল %1$d থেকে আজকের সিন্দুক</string>
     <string name="home_daily_done">আজকের সিন্দুক খোলা হয়েছে</string>

@@ -86,7 +86,14 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = CoffreColors.Action, checkedThumbColor = CoffreColors.White),
+                        colors =
+                            SwitchDefaults.colors(
+                                checkedTrackColor = CoffreColors.BrassEdge,
+                                checkedThumbColor = CoffreColors.BrassLight,
+                                uncheckedTrackColor = CoffreColors.IvoryDeep,
+                                uncheckedThumbColor = CoffreColors.InkSoft,
+                                uncheckedBorderColor = CoffreColors.InkSoft,
+                            ),
                     )
                 }
             }
@@ -96,7 +103,7 @@ fun SettingsScreenContent(
                     style = CoffreTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), CoffreTheme.type.bodyStrong, CoffreColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), CoffreTheme.type.bodyStrong, CoffreColors.BrassEdge)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = CoffreTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -115,7 +122,7 @@ fun SettingsScreenContent(
             )
             Text(
                 stringResource(Res.string.settings_version, state.version),
-                style = CoffreTheme.type.caption,
+                style = CoffreTheme.type.caption.copy(color = CoffreColors.IvoryDeep),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -136,9 +143,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = CoffreColors.Action,
-                activeTrackColor = CoffreColors.Action,
-                inactiveTrackColor = CoffreColors.SandLine,
+                thumbColor = CoffreColors.BrassEdge,
+                activeTrackColor = CoffreColors.BrassShade,
+                inactiveTrackColor = CoffreColors.IvoryLine,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

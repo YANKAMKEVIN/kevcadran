@@ -4,6 +4,7 @@
     <string name="loading">O Bako está a preparar o cofre…</string>
 
     <!-- Accueil -->
+    <string name="home_play">Marcar o segredo</string>
     <string name="home_resume">Retomar o nível %1$d</string>
     <string name="home_daily_locked">Cofre do dia a partir do nível %1$d</string>
     <string name="home_daily_done">Cofre do dia aberto</string>

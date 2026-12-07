@@ -4,6 +4,7 @@
     <string name="loading">Bako sedang menyiapkan brankas…</string>
 
     <!-- Accueil -->
+    <string name="home_play">Putar kodenya</string>
     <string name="home_resume">Lanjutkan level %1$d</string>
     <string name="home_daily_locked">Brankas hari ini mulai level %1$d</string>
     <string name="home_daily_done">Brankas hari ini terbuka</string>
