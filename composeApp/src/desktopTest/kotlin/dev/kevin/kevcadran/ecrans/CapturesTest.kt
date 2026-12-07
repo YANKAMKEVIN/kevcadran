@@ -227,7 +227,8 @@ class CapturesTest {
         const val STRIDE = 16
         const val MIN_COLORS = 8
         const val CHUNK = 3_000
-        val JOURNAL = setOf("accueil", "accueil-paysage", "partie", "partie-indice", "pause", "victoire", "reglages", "carnet", "accueil-ar")
+        val JOURNAL =
+            setOf("accueil", "accueil-paysage", "partie", "partie-indice", "pause", "victoire", "reglages", "carnet", "accueil-ar")
     }
 }
 
